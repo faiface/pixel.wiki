@@ -188,4 +188,4 @@ func main() {
 }
 ```
 
-Some of you might wonder, why we call `win.Clear` outside of the main loop. Well, in Pixel, it doesn't matter. Calling `win.Update` redraws the window every time (but doesn't erase it's content), manually calling `win.Clear` is unnecessary if not required.
+Some of you might wonder, why we call `win.Clear` outside of the main loop. Well, in Pixel, it doesn't matter. Calling `win.Update` redraws the window every time (but doesn't erase it's content). Manually calling `win.Clear` is unnecessary if not required.
