@@ -146,6 +146,8 @@ for !win.Closed() {
 }
 ```
 
+[[images/01_creating_a_window_skyblue.png]]
+
 Here's the whole code of this program.
 
 ```go
@@ -168,7 +170,7 @@ func run() {
 		panic(err)
 	}
 
-	win.Clear(colornames.Firebrick)
+	win.Clear(colornames.Skyblue)
 
 	for !win.Closed() {
 		win.Update()
@@ -179,3 +181,5 @@ func main() {
 	pixelgl.Run(run)
 }
 ```
+
+Some of you might wonder, why we call `win.Clear` outside of the main loop. Well, in Pixel, it doesn't matter. Calling `win.Update` redraws the window every time (but doesn't erase it's content), manually calling `win.Clear` is unnecessary if not required.
