@@ -1,5 +1,3 @@
-# Creating a window
-
 In this part, we're going to take a look at creating a window with Pixel. This part assumes that you've successfully installed [Go](https://golang.org/), set up your $GOPATH and installed Pixel. If so, let's dive in!
 
 ## Import
