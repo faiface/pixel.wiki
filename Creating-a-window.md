@@ -23,9 +23,9 @@ PixelGL package provides all of the functionality necessary to create a window a
 
 _If you don't care about the technical explanation, you can skip this text in italic and go straight to the code._
 
-_There's one ugly thing about graphics and operating systems. The one thing is that most operating systems require all graphics and windowing code to be executed from the main thread of our program. This is really cumbersome with Go. Go is a highly concurrent language with goroutines. Goroutines can freely jump from thread to thread, which makes the previous requirement seemingly impossible. Not all is lost, however. Go's runtime provides a convenient function [runtime.LockOSThread](https://godoc.org/runtime#LockOSThread), which locks current goroutine on it's current thread. PixelGL uses this functionality and provides you with a simpler interface to it._
+_There's one ugly thing about graphics and operating systems. That one thing is that most operating systems require all graphics and windowing code to be executed from the main thread of our program. This is really cumbersome with Go. Go is a highly concurrent language with goroutines. Goroutines can freely jump from thread to thread, which makes the previous requirement seemingly impossible. Not all is lost, however. Go's runtime provides a convenient function [runtime.LockOSThread](https://godoc.org/runtime#LockOSThread), which locks current goroutine on it's current thread. PixelGL uses this functionality and provides you with a simpler interface to it._
 
-In order to allow PixelGL to use the main thread for all the windowing and graphics code, we need to make this call from our `main` function (note, that it must be called directly from the `main` function):
+In order to allow PixelGL to use the main thread for all the windowing and graphics code, we need to make this call from our `main` function:
 
 ```go
 func main() {
