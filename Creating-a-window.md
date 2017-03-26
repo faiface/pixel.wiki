@@ -98,6 +98,8 @@ func run() {
 }
 ```
 
+When our `run` function finishes, the whole program exists, so we need to make sure, that `run` is running until we want to actually exit our program.
+
 Here we run a loop that finishes when a user closes our window. We need to call [win.Update](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.Update) periodically. The function `win.Update` fetches new events (key presses, mouse moves and clicks, etc.) and redraws the window.
 
 Now it's time to run the program. What you'll see is a black 1024x768 window. When we click on the close button, the window closes and the program exists. Congratulations, that's your first, fully working window with Pixel!
