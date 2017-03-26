@@ -37,7 +37,7 @@ func main() {
 }
 ```
 
-What's `run`? Calling [pixelgl.Run](https://godoc.org/github.com/faiface/pixel/pixelgl#Run) puts PixelGL in control of the `main` function. There's no way for us to run any code in the `main` function anymore. That's why we need to pass another function, `run` in this case to `pixelgl.Run`. PixelGL will run our `run` function. We use our `run` function as an alternative `main`.
+What's `run`? Calling [pixelgl.Run](https://godoc.org/github.com/faiface/pixel/pixelgl#Run) puts PixelGL in control of the `main` function. There's no way for us to run any code in the `main` function anymore. That's why we need to pass another function, `run` in this case to `pixelgl.Run`. PixelGL will run our `run` function. We use our `run` function as, basically, a new `main`.
 
 ```go
 func run() {
