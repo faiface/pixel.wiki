@@ -145,7 +145,7 @@ import (
 And finally, use it!
 
 ```go
-win.Clear(colornames.Firebrick)
+win.Clear(colornames.Skyblue)
 
 for !win.Closed() {
 	win.Update()
