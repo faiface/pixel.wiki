@@ -12,8 +12,8 @@ If you scroll through the types and functions of the Pixel package, you'll see t
 
 ```go
 import (
-    "github.com/faiface/pixel"
-    "github.com/faiface/pixel/pixelgl"
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/pixelgl"
 )
 ```
 
@@ -29,7 +29,7 @@ In order to allow PixelGL to use the main thread for all the windowing and graph
 
 ```go
 func main() {
-    pixelgl.Run(run)
+	pixelgl.Run(run)
 }
 ```
 
@@ -37,11 +37,11 @@ What's `run`? Calling [pixelgl.Run](https://godoc.org/github.com/faiface/pixel/p
 
 ```go
 func run() {
-    // all of our code will be fired from here
+	// all of our code will be fired from here
 }
 
 func main() {
-    pixelgl.Run(run)
+	pixelgl.Run(run)
 }
 ```
 
@@ -51,10 +51,10 @@ Now that've got everything set up, we can proceed to create a window. There are 
 
 ```go
 func run() {
-    cfg := pixelgl.WindowConfig{
-        Title:  "Pixel Rocks!",
-        Bounds: pixel.R(0, 0, 1024, 768),
-    }
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+	}
 }
 ```
 
@@ -66,14 +66,14 @@ Now, we use the `cfg` variable to create an actual window.
 
 ```go
 func run() {
-    cfg := pixelgl.WindowConfig{
-        Title:  "Pixel Rocks!",
-        Bounds: pixel.R(0, 0, 1024, 768),
-    }
-    win, err := pixelgl.NewWindow(cfg)
-    if err != nil {
-        panic(err)
-    }
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
 }
 ```
 
@@ -83,18 +83,18 @@ Next, we need to create a main loop, to keep the window up and running until a u
 
 ```go
 func run() {
-    cfg := pixelgl.WindowConfig{
-        Title:  "Pixel Rocks!",
-        Bounds: pixel.R(0, 0, 1024, 768),
-    }
-    win, err := pixelgl.NewWindow(cfg)
-    if err != nil {
-        panic(err)
-    }
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
 
-    for !win.Closed() {
-        win.Update()
-    }
+	for !win.Closed() {
+		win.Update()
+	}
 }
 ```
 
@@ -103,3 +103,79 @@ When our `run` function finishes, the whole program exists, so we need to make s
 Here we run a loop that finishes when a user closes our window. We need to call [win.Update](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.Update) periodically. The function `win.Update` fetches new events (key presses, mouse moves and clicks, etc.) and redraws the window.
 
 Now it's time to run the program. What you'll see is a black 1024x768 window. When we click on the close button, the window closes and the program exists. Congratulations, that's your first, fully working window with Pixel!
+
+[[images/01_creating_a_window_black.png]]
+
+## Improvements
+
+You'll notice, that the window does not move fully smoothly and also, our program consumes a lot of CPU. That's because we're calling the `win.Update` method as fast as we can, we're pretty much calling it all the time. That's not necessary at all, most games refresh the screen (call `win.Update`) 60 times per second and some even do it only 30 times per second. The most reasonable thing is to update the window at the same rate as is the refresh rate of your monitor, which is usually 60hz (60 times per second). To enable this, we have to set the `VSync` field in the `cfg`.
+
+```go
+cfg := pixelgl.WindowConfig{
+	Title:  "Pixel Rocks!",
+	Bounds: pixel.R(0, 0, 1024, 768),
+	VSync:  true,
+}
+```
+
+Now our window updates only as often as the monitor refreshes, which is enough.
+
+We'll do one more improvement. Black window is boring. How about a firebrick one? Or skyblue? There's a package `"golang.org/x/image/colornames"`, which provides all of these colors and many more. Just go get it!
+
+```
+$ go get golang.org/x/image/colornames
+```
+
+Now, we need to import it.
+
+```go
+import (
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/pixelgl"
+	"golang.org/x/image/colornames"
+)
+```
+
+And finally, use it!
+
+```go
+win.Clear(colornames.Firebrick)
+
+for !win.Closed() {
+	win.Update()
+}
+```
+
+Here's the whole code of this program.
+
+```go
+package main
+
+import (
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/pixelgl"
+	"golang.org/x/image/colornames"
+)
+
+func run() {
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+		VSync:  true,
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	win.Clear(colornames.Firebrick)
+
+	for !win.Closed() {
+		win.Update()
+	}
+}
+
+func main() {
+	pixelgl.Run(run)
+}
+```
