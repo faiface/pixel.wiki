@@ -5,12 +5,16 @@ In this part, we're going to take a look at creating a window with Pixel. This p
 First things first, we need to import [Pixel](https://godoc.org/github.com/faiface/pixel).
 
 ```go
+package main
+
 import "github.com/faiface/pixel"
 ```
 
 If you scroll through the types and functions of the Pixel package, you'll see that windows, OpenGL, or anything related, isn't mentioned there at all. That's because Pixel itself is a platform and back-end independent library. To create a window and utilize OpenGL to draw our graphics, we also need to import [PixelGL](https://godoc.org/github.com/faiface/pixel/pixelgl) library.
 
 ```go
+package main
+
 import (
 	"github.com/faiface/pixel"
 	"github.com/faiface/pixel/pixelgl"
@@ -129,6 +133,8 @@ $ go get golang.org/x/image/colornames
 Now, we need to import it.
 
 ```go
+package main
+
 import (
 	"github.com/faiface/pixel"
 	"github.com/faiface/pixel/pixelgl"
