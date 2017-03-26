@@ -77,7 +77,7 @@ func run() {
 }
 ```
 
-The function [pixelgl.NewWindow](https://godoc.org/github.com/faiface/pixel/pixelgl#NewWindow) takes a `pixelgl.WindowConfig` and creates a new window with the supplied parameters. It also returns a potential error. An can occur when, for example, no graphics device is available.
+The function [pixelgl.NewWindow](https://godoc.org/github.com/faiface/pixel/pixelgl#NewWindow) takes a `pixelgl.WindowConfig` and creates a new window with the supplied parameters. It also returns a potential error. An error can occur when, for example, no graphics device is available.
 
 Next, we need to create a main loop, to keep the window up and running until a user clicks the close button.
 
