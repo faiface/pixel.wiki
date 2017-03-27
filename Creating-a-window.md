@@ -21,7 +21,7 @@ import (
 )
 ```
 
-PixelGL package provides all of the functionality necessary to create a window and draw using OpenGL. But don't worry, we won't have to write a single line of OpenGL, no worries.
+PixelGL package provides all of the functionality necessary to create a window and draw using OpenGL. But don't worry, we won't have to write a single line of OpenGL.
 
 ## Run
 
