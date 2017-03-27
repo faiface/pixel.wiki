@@ -1,4 +1,4 @@
-**### [Home](https://github.com/faiface/pixel/wiki)**
+###**[Home](https://github.com/faiface/pixel/wiki)**
 
 - **### The basics**
   - **### [Creating a window](https://github.com/faiface/pixel/wiki/Creating-a-window)**
