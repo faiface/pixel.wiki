@@ -41,7 +41,7 @@ What's `run`? Calling [pixelgl.Run](https://godoc.org/github.com/faiface/pixel/p
 
 ```go
 func run() {
-	// all of our code will be fired from here
+	// all of our code will be fired up from here
 }
 
 func main() {
