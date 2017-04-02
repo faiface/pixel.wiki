@@ -154,7 +154,7 @@ Wonderful! Let's run the code now. If you didn't make any mistakes and you have 
 
 That's not very good. Our sprite's got drawn to the lower-left corner of the window and we can't event see all of it. Why is that?
 
-We didn't tell the sprite where on the screen we want it to be drawn. By default, sprite draws to the position (0, 0), which in our case, is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchor by their center, that's why we're able to see it's upper-right quadrant. The center of the sprite is located exactly at the position (0, 0).
+We didn't tell the sprite where on the screen we want it to be drawn. By default, sprites draw to the position (0, 0), which in our case, is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchored by their center, that's why we're able to see the upper-right quadrant of the sprite. The center of the sprite is located exactly at the position (0, 0).
 
 To move a sprite to a different position, we need to change it's _matrix_. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way Pixel handles transformations, such as movement, rotations and scaling. We'll learn a lot more about it in the next part.
 
