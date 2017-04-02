@@ -46,7 +46,7 @@ func main() {
 
 ## Picture
 
-Before we can draw any sprites, we first need to have some pictures to use. If scroll through the Pixel documentation, you'll find this [function](https://godoc.org/github.com/faiface/pixel#PictureDataFromImage).
+Before we can draw any sprites, we first need to have some pictures to create the sprites from. If scroll through the Pixel documentation, you'll find this [function](https://godoc.org/github.com/faiface/pixel#PictureDataFromImage).
 
 ```go
 func PictureDataFromImage(img image.Image) *PictureData
