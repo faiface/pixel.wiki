@@ -29,13 +29,13 @@ w := u + v
 fmt.Println(w.X()) // 12.7
 ```
 
-First two lines construct two 2D vectors with X and Y coordinates (2.7, 5) and (10, 3.14) respectively. The third line is interesting. Go does not support operator overloading, but since `pixel.Vec` is implemented as `complex128`, addition can be done naturally through the + operator. That's neat. We can subtract the vectors too.
+First two lines construct two 2D vectors with X and Y coordinates (2.7, 5) and (10, 3.14) respectively. The third line is interesting. Go does not support operator overloading, but since `pixel.Vec` is implemented as `complex128`, addition can be done naturally through the + operator. That's neat. We can subtract vectors too.
 
 ```go
 fmt.Println(w - v) // prints Vec(2.7, 5)
 ```
 
-Multiplying the vectors is trickier though. Doing `u * v` produces a complex number product of the two vectors, which is almost never what we want. Multiplying by a `float64` like `u * c`, where `c` is a `float64` variable is also not possible, because Go is a strictly typed language. For these tasks, Pixel provides two methods: [Vec.Scaled](https://godoc.org/github.com/faiface/pixel#Vec.Scaled) and [Vec.ScaledXY](https://godoc.org/github.com/faiface/pixel#Vec.ScaledXY).
+Multiplying vectors is trickier though. Doing `u * v` produces a complex number product of the two vectors, which is almost never what we want. Multiplying by a `float64` like `u * c`, where `c` is a `float64` variable is also not possible, because Go is a strictly typed language. For these tasks, Pixel provides two methods: [Vec.Scaled](https://godoc.org/github.com/faiface/pixel#Vec.Scaled) and [Vec.ScaledXY](https://godoc.org/github.com/faiface/pixel#Vec.ScaledXY).
 
 ```go
 u := pixel.V(2, 1)
