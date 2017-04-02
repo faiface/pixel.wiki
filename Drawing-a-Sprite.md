@@ -91,3 +91,69 @@ func loadPicture(path string) (pixel.Picture, error) {
 Let's break down this function. First, it opens a file using the `"os"` package. We mustn't forget to close the file. Second, we decode the image file using the `"image"` package. In our case, we can only decode PNG files, since we've only imported `"image/png"`. If we've wanted to be able to load and decode more formats, we'd need to import the respective package (such as `"image/jpeg"` for decoding JPEG files). Finally, we convert the `image.Image` to `PictureData` using the `pixel.PictureDataFromImage` function. Notice, that the return type is just `pixel.Picture`. There's no good reason for that, it simply doesn't matter. All the information that we need about the return type right now is that it's a `Picture`.
 
 _Pardon the rather complicated nature of loading a picture from a file in Pixel. It might get simpler someday, I just haven't figured out the right way yet._
+
+Now, we need an actual PNG file to load a picture from. I'll use a beautiful hiking gopher from [this repo](https://github.com/egonelbre/gophers), which contains many free beautiful images of gophers in various situations of their life. You can download an image from there, or directly use this one, which I'll use.
+
+[[images/hiking.png]]
+
+Just download the PNG image file into the directory of your Go program. Now, we're ready to load it.
+
+```go
+func run() {
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+		VSync:  true,
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	pic, err := loadPicture("hiking.png")
+	if err != nil {
+		panic(err)
+	}
+```
+
+We load the picture and panic if an error occurred while loading it. Panicking is sufficient in this situation, since the file should just be there. In a real game, a more sophisticated error handling would be appropriate.
+
+## Sprite
+
+Now that we've loaded a picture, we're ready to create a sprite.
+
+```go
+	pic, err := loadPicture("hiking.png")
+	if err != nil {
+		panic(err)
+	}
+
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+```
+
+Let's break down this line. We're using the function [pixel.NewSprite](https://godoc.org/github.com/faiface/pixel#NewSprite), which we've never seen before. This function, as we can tell, creates a new sprite from a picture. The first argument to this function is the picture itself. No wonders here. What's the second argument? The second argument is a rectangular portion of the picture that we want our sprite to draw. Since we want to draw the whole picture, we just use `pic.Bounds()`.
+
+Now we're ready to draw the sprite to the window. Drawing a sprite to the window is as simple as calling `sprite.Draw(win)`.
+
+```go
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	win.Clear(colornames.Skyblue)
+	sprite.Draw(win)
+
+	for !win.Closed() {
+		win.Update()
+	}
+```
+
+Wonderful! Let's run the code now. If you didn't make any mistakes and you have the PNG file in the right directory, you should see this.
+
+[[images/02_drawing_a_sprite_lower_left.png]]
+
+## Matrix
+
+That's not very good. Our sprite's got drawn to the lower-left corner of the window and we can't event see all of it. Why is that?
+
+We didn't tell the sprite where on the screen we want it to be drawn. By default, sprite draws to the position (0, 0), which in our case, is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchor by their center, that's why we're able to see it's upper-right quadrant. The center of the sprite is located exactly at the position (0, 0).
+
+To move a sprite to a different position, we need to change it's _matrix_. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way
