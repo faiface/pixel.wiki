@@ -156,4 +156,30 @@ That's not very good. Our sprite's got drawn to the lower-left corner of the win
 
 We didn't tell the sprite where on the screen we want it to be drawn. By default, sprite draws to the position (0, 0), which in our case, is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchor by their center, that's why we're able to see it's upper-right quadrant. The center of the sprite is located exactly at the position (0, 0).
 
-To move a sprite to a different position, we need to change it's _matrix_. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way
+To move a sprite to a different position, we need to change it's _matrix_. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way Pixel handles transformations, such as movement, rotations and scaling. We'll learn a lot more about it in the next part.
+
+To change the matrix of a sprite, we'll use the [sprite.SetMatrix](https://godoc.org/github.com/faiface/pixel#Sprite.SetMatrix) method.
+
+```go
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	win.Clear(colornames.Skyblue)
+
+	sprite.SetMatrix(pixel.IM)
+	sprite.Draw(win)
+```
+
+What's [pixel.IM](https://godoc.org/github.com/faiface/pixel#pkg-variables)? The letters IM stand for identity matrix. This is a matrix that doesn't change anything. So, adding this line of code makes no difference. However, `Matrix` has a handful of useful methods for adding transformations to it. Let's change that line.
+
+```go
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	win.Clear(colornames.Skyblue)
+
+	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
+	sprite.Draw(win)
+```
+
+Calling [pixel.IM.Moved](https://godoc.org/github.com/faiface/pixel#Matrix.Moved) adds a movement to the matrix. As you can tell, we moved the sprite to the center of the window's bounds, which is the center of the window. Let's run the code now!
+
+[[images/02_drawing_a_sprite_center.png]]
