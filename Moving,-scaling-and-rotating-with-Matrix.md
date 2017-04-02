@@ -6,9 +6,9 @@ First, we'll learn how to manipulate geometry primitives as it's very important 
 
 Every solid game library comes with a set of types that represent geometry primitives, such as vectors, rectangles, and so on. Pixel is no exception. Pixel comes with 3 major geometry primitives:
 
-- Vector [pixel.Vec](https://godoc.org/github.com/faiface/pixel#Vec). Positions, movements (translations), velocities, accelerations, and so on.
-- Rectangle [pixel.Rect](https://godoc.org/github.com/faiface/pixel#Rect). Mainly picture frames (portions for sprites) and bounds.
-- Matrix [pixel.Matrix](https://godoc.org/github.com/faiface/pixel#Matrix). All kinds of linear transformations: movements, rotations, scaling.
+- Vector, [pixel.Vec](https://godoc.org/github.com/faiface/pixel#Vec). Positions, movements (translations), velocities, accelerations, and so on.
+- Rectangle, [pixel.Rect](https://godoc.org/github.com/faiface/pixel#Rect). Mainly picture frames (portions for sprites) and bounds.
+- Matrix, [pixel.Matrix](https://godoc.org/github.com/faiface/pixel#Matrix). All kinds of linear transformations: movements, rotations, scaling.
 
 Each one of these primitives is implemented to be very flexible as well as easy to use. Let's take a look at each one of them!
 
