@@ -172,10 +172,6 @@ To change the matrix of a sprite, we'll use the [sprite.SetMatrix](https://godoc
 What's [pixel.IM](https://godoc.org/github.com/faiface/pixel#pkg-variables)? The letters IM stand for identity matrix. This is a matrix that doesn't change anything. So, adding this line of code makes no difference. However, `Matrix` has a handful of useful methods for adding transformations to it. Let's change that line.
 
 ```go
-	sprite := pixel.NewSprite(pic, pic.Bounds())
-
-	win.Clear(colornames.Skyblue)
-
 	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
 	sprite.Draw(win)
 ```
