@@ -304,4 +304,4 @@ Nice, isn't it? Representing the (0, 0) vector this way is both nice and idiomat
 
 ## Dynamic
 
-I think we've got a pretty good understanding of matrices by now.
+TODO
