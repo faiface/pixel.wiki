@@ -10,7 +10,7 @@ Every solid game library comes with a set of types that represent geometry primi
 - Rectangle, [pixel.Rect](https://godoc.org/github.com/faiface/pixel#Rect). Mainly picture frames (portions for sprites) and bounds.
 - Matrix, [pixel.Matrix](https://godoc.org/github.com/faiface/pixel#Matrix). All kinds of linear transformations: movements, rotations, scaling.
 
-Each one of these primitives is implemented to be very flexible as well as easy to use. Let's take a look at each one of them!
+Each one of these primitives is implemented to be very flexible, as well as easy to use. Let's take a look at each one of them!
 
 ## Vector
 
