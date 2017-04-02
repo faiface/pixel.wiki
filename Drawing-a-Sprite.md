@@ -56,7 +56,7 @@ What's [PictureData](https://godoc.org/github.com/faiface/pixel#PictureData)? We
 
 So, we first need to load an `image.Image`. If you're not familiar with the [image](https://golang.org/pkg/image/) package from the standard library, I highly recommend you read [this article](https://blog.golang.org/go-image-package).
 
-First, we need to import the `image` package and we also need to "underscore import" the `image/png` package to load PNG files. We also need to import the `os` package to load files from the filesystem.
+First, we need to import the `"image"` package and we also need to "underscore import" the `"image/png"` package to load PNG files. We also need to import the `"os"` package to load files from the filesystem.
 
 ```go
 import (
@@ -88,4 +88,4 @@ func loadPicture(path string) (pixel.Picture, error) {
 }
 ```
 
-Let's break down this function. First, it opens a file using the `os` package. We mustn't forget to close the file. Second, we decode the image file using the `image` package. In our case, we can only decode PNG files, since we've only imported `image/png`. If we've wanted to be able to load and decode more formats, we'd need to import the respective package (such as `image/jpeg` for decoding JPEG files). Finally, we convert the `image.Image` to `PictureData` using the `pixel.PictureDataFromImage` function. Notice, that the return type is just `pixel.Picture`. There's no good reason for that, it simply doesn't matter. All the information that we need about the return type right now is that it's a `Picture`.
+Let's break down this function. First, it opens a file using the `"os"` package. We mustn't forget to close the file. Second, we decode the image file using the `"image"` package. In our case, we can only decode PNG files, since we've only imported `"image/png"`. If we've wanted to be able to load and decode more formats, we'd need to import the respective package (such as `"image/jpeg"` for decoding JPEG files). Finally, we convert the `image.Image` to `PictureData` using the `pixel.PictureDataFromImage` function. Notice, that the return type is just `pixel.Picture`. There's no good reason for that, it simply doesn't matter. All the information that we need about the return type right now is that it's a `Picture`.
