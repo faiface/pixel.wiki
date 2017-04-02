@@ -54,7 +54,7 @@ func PictureDataFromImage(img image.Image) *PictureData
 
 What's [PictureData](https://godoc.org/github.com/faiface/pixel#PictureData)? Well, don't get scared, it's simple. In Pixel, pictures can have a large variety of forms. There are pictures stored in the memory, there are pictures stored in the video memory, and so on. What does this hint? Yes, there's an interface called [Picture](https://godoc.org/github.com/faiface/pixel#Picture). To create a sprite, we just need a picture of any form, and PictureData is the simplest one to obtain, it's just some pixels stored in the memory. Also, as you can see, we can create it from the standard Go's [image.Image](https://golang.org/pkg/image/#Image).
 
-So, we first need to load an `image.Image`. If you're not familiar with the [image](https://golang.org/pkg/image/) package from the standard library, I highly recommend you to read [this article](https://blog.golang.org/go-image-package).
+So, we first need to load an `image.Image`. If you're not familiar with the [image](https://golang.org/pkg/image/) package from the standard library, I highly recommend you read [this article](https://blog.golang.org/go-image-package).
 
 First, we need to import the `image` package and we also need to "underscore import" the `image/png` package to load PNG files. We also need to import the `os` package to load files from the filesystem.
 
