@@ -8,9 +8,9 @@ In this part, we'll learn how draw pictures on the screen using sprites.
 
 Today, sprites still follow the same concept, however, allow for much wider range of possibilities. A sprite is basically a picture, which can be drawn somewhere on the screen. In Pixel, as we'll learn later, sprites (alongside all other graphical objects) can be drawn not only to the screen, but onto an arbitrary [Target](https://godoc.org/github.com/faiface/pixel#Target).
 
-## Previous lesson
+## Previous part
 
-We'll start off with the code from the end of the [previous lesson](https://github.com/faiface/pixel/wiki/Creating-a-Window).
+We'll start off with the code from the end of the [previous part](https://github.com/faiface/pixel/wiki/Creating-a-Window).
 
 ```go
 package main
