@@ -63,4 +63,245 @@ u = u.WithX(5)
 fmt.Println(u) // prints Vec(5, -10)
 ```
 
-Rotating, uniting, doting, crossing and so on is available too.
+Rotating, uniting, doting, crossing and so on is all available too.
+
+## Rectangle
+
+Rectangles are very simple. The [pixel.Rect](https://godoc.org/github.com/faiface/pixel#Rect) type is defined like this.
+
+```go
+type Rect struct {
+	Min, Max Vec
+}
+```
+
+It has a `Min` and a `Max` component. `Min` is the position of the lower-left corner of the rectangle and `Max` is the position of the upper-right corner of the rectangle. The sides of the rectangle are always parallel with the X and Y axes.
+
+To create a rectangle, use [pixel.R](https://godoc.org/github.com/faiface/pixel#R) constructor.
+
+```go
+rect := pixel.R(1, 1, 7, 7)
+```
+
+Variable `rect` now contains a rectangle, which is a square with the lower-left corner at (1, 1) and the upper-right corner at (7, 7). The width and height of `rect` are both 6.
+
+```go
+fmt.Println(rect.W(), rect.H()) // 6 6
+fmt.Println(rect.Size())        // Vec(6, 6)
+```
+
+To get the center of a rectangle, use [rect.Center](https://godoc.org/github.com/faiface/pixel#Rect.Center) method. To move a rectangle by a vector, use [rect.Moved](https://godoc.org/github.com/faiface/pixel#Rect.Moved) method.
+
+```go
+fmt.Println(rect.Center())             // Vec(4, 4)
+fmt.Println(rect.Moved(pixel.V(4, 10)) // Rect(5, 11, 11, 17)
+```
+
+Rectangles also support resizing (implemented kinda cool) and a few other methods. Check out the docs.
+
+## Matrix
+
+Probably the most interesting out of all of the geometry primitives is the matrix. The [pixel.Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) type is defined like this.
+
+```go
+type Matrix [9]float64
+```
+
+That definition hints the truth, it really is a 3x3 algebraic matrix. But don't worry, no algebra here. Working with matrices is very easy and convenient in Pixel. But, why learn it all by listing a bunch of methods and describing them? Let's code and see for ourselves!
+
+## Back to the code
+
+We'll continue where we left off in the [previous part](https://github.com/faiface/pixel/wiki/Drawing-a-Sprite).
+
+```go
+package main
+
+import (
+	"image"
+	"os"
+
+	_ "image/png"
+
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/pixelgl"
+	"golang.org/x/image/colornames"
+)
+
+func loadPicture(path string) (pixel.Picture, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	img, _, err := image.Decode(file)
+	if err != nil {
+		return nil, err
+	}
+	return pixel.PictureDataFromImage(img), nil
+}
+
+func run() {
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+		VSync:  true,
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	pic, err := loadPicture("hiking.png")
+	if err != nil {
+		panic(err)
+	}
+
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	win.Clear(colornames.Greenyellow)
+
+	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
+	sprite.Draw(win)
+
+	for !win.Closed() {
+		win.Update()
+	}
+}
+
+func main() {
+	pixelgl.Run(run)
+}
+```
+
+Now, let's take a deep look at this line.
+
+```go
+	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
+```
+
+We already know what it does, but let's break it down once again.
+
+```go
+pixel.IM
+```
+
+As we've already discovered, `pixel.IM` is the identity matrix. It does nothing, no transformations. When we construct a matrix, we always start off from here, the identity matrix. Then we construct our desired matrix using successive applications of the matrix methods.
+
+```go
+win.Bounds().Center()
+```
+
+As you could guess, `win.Bounds()` returns a rectangle, the bounds of the window. Getting it's center is no surprise.
+
+```go
+pixel.IM.Moved(win.Bounds().Center())
+```
+
+Here's the first interestinig matrix method, [Moved](https://godoc.org/github.com/faiface/pixel#Matrix.Moved). It only takes one parameter, a delta vector. The matrix will be moved (translated) by this vector.
+
+## Rotation
+
+Now, let's take a look at another useful matrix method, [Rotated](https://godoc.org/github.com/faiface/pixel#Matrix.Rotated). It takes two arguments. The first argument is a vector that we'll be rotating everything around. The second argument is an angle in radians. Simple, right?
+
+First, let's split our matrix line into a few lines for clarity. Change this
+
+```go
+	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
+```
+
+to this
+
+```go
+	mat := pixel.IM
+	mat = mat.Moved(win.Bounds().Center())
+	sprite.SetMatrix(mat)
+```
+
+Now, let's go ahead and add a rotation.
+
+```go
+	mat := pixel.IM
+	mat = mat.Moved(win.Bounds().Center())
+	mat = mat.Rotated(win.Bounds().Center(), math.Pi/4)
+	sprite.SetMatrix(mat)
+	sprite.Draw(win)
+```
+
+So, we first moved the sprite to the center of the window, then we rotated it around the center of the window by 45 degrees. Run the code and see for yourself!
+
+[[images/03_moving_scaling_and_rotating_with_matrix_rotate.png]]
+
+Ugh, what's those pixely artifacts? The picture is no longer as smooth as it was before. That's no good. To fix this, we need to tell the window, that we want our pictures be drawn smoothly and not pixely, this is no pixel art. To do that, add this line.
+
+```go
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	win.SetSmooth(true)
+```
+
+When we run the program now, our picture is perfectly smooth, crisp, beautiful!
+
+[[images/03_moving_scaling_and_rotating_with_matrix_smooth.png]]
+
+## Scaling
+
+Scaling is very similar to rotating. There are two methods for scaling, [Scaled](https://godoc.org/github.com/faiface/pixel#Matrix.Scaled) and [ScaledXY](https://godoc.org/github.com/faiface/pixel#Matrix.ScaledXY). The first one scales everything around a certain vector by a `float64` scalar. The second one scales independently in each axis.
+
+Let's add some crazy scaling!
+
+```go
+	mat := pixel.IM
+	mat = mat.Moved(win.Bounds().Center())
+	mat = mat.Rotated(win.Bounds().Center(), math.Pi/4)
+	mat = mat.ScaledXY(win.Bounds().Center(), pixel.V(0.5, 2))
+	sprite.SetMatrix(mat)
+	sprite.Draw(win)
+```
+
+[[images/03_moving_scaling_and_rotating_with_matrix_scaled_xy.png]]
+
+Well, that looks weird. Let's swap the rotation and scaling.
+
+```go
+	mat := pixel.IM
+	mat = mat.Moved(win.Bounds().Center())
+	mat = mat.ScaledXY(win.Bounds().Center(), pixel.V(0.5, 2))
+	mat = mat.Rotated(win.Bounds().Center(), math.Pi/4)
+	sprite.SetMatrix(mat)
+	sprite.Draw(win)
+```
+
+[[images/03_moving_scaling_and_rotating_with_matrix_scale_then_rotate.png]]
+
+Notice the difference. The order of transformations matters a lot.
+
+In fact, if we didn't call `Moved` before anything else, we could simplify our code. Remember, without `Moved` the sprite is located at the position (0, 0). So, if we scale and rotate the sprite around (0, 0) and only then move it, we get the same result.
+
+```go
+	mat := pixel.IM
+	mat = mat.ScaledXY(pixel.V(0, 0), pixel.V(0.5, 2))
+	mat = mat.Rotated(pixel.V(0, 0), math.Pi/4)
+	mat = mat.Moved(win.Bounds().Center())
+	sprite.SetMatrix(mat)
+	sprite.Draw(win)
+```
+
+We can simplify this code even further. Remember that the (0, 0) vector can be represented as a simple `0`?
+
+```go
+	mat := pixel.IM
+	mat = mat.ScaledXY(0, pixel.V(0.5, 2))
+	mat = mat.Rotated(0, math.Pi/4)
+	mat = mat.Moved(win.Bounds().Center())
+	sprite.SetMatrix(mat)
+	sprite.Draw(win)
+```
+
+Nice, isn't it? Representing the (0, 0) vector this way is both nice and idiomatic.
+
+## Dynamic
+
+I think we've got a pretty good understanding of matrices by now.
