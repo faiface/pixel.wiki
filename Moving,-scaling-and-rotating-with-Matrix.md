@@ -248,7 +248,7 @@ When we run the program now, our picture is perfectly smooth, crisp, beautiful!
 
 ## Scaling
 
-Scaling is very similar to rotating. There are two methods for scaling, [Scaled](https://godoc.org/github.com/faiface/pixel#Matrix.Scaled) and [ScaledXY](https://godoc.org/github.com/faiface/pixel#Matrix.ScaledXY). The first one scales everything around a certain vector by a `float64` scalar. The second one scales independently in each axis.
+Scaling is very similar to rotating. There are two methods for scaling, [Scaled](https://godoc.org/github.com/faiface/pixel#Matrix.Scaled) and [ScaledXY](https://godoc.org/github.com/faiface/pixel#Matrix.ScaledXY). The first one scales everything around a certain position by a `float64` scalar. The second one scales independently in each axis.
 
 Let's add some crazy scaling!
 
