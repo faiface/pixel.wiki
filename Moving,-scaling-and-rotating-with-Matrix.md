@@ -396,3 +396,6 @@ Oh, that's surprisingly beautiful! Not what we wanted though. The problem is, th
 Now everything works as expected.
 
 [[images/03_moving_scaling_and_rotating_with_matrix_clear.png]]
+
+## Improvements
+
