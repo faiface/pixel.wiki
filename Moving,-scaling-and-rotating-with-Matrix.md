@@ -427,7 +427,7 @@ We introduce a new variable called `last`. It contains the time of the start of 
 
 Now, the speed of the rotation is consistent, no matter how long the frames take.
 
-Here's the whole code of the program created in this part.
+Here's the whole code of the program we created in this part.
 
 ```go
 package main
