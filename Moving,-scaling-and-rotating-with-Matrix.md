@@ -304,4 +304,98 @@ Nice, isn't it? Representing the (0, 0) vector this way is both nice and idiomat
 
 ## Dynamic
 
-TODO
+I think we've got a pretty good understanding of what matrix does. But our screen is still quite static. That sucks! Let's get thing moving!
+
+But first, that background is getting a bit old. Let's change it!
+
+```go
+	win.Clear(colornames.Firebrick)
+```
+
+Up until now, we've done all of our drawing before the main loop. If we want to make things on the screen move, we can't draw them just once. We need to draw them over and over again, every time in a different position. We need to draw them inside the main loop. Let's do that!
+
+```go
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	win.Clear(colornames.Firebrick)
+
+	for !win.Closed() {
+		mat := pixel.IM
+		mat = mat.ScaledXY(0, pixel.V(0.5, 2))
+		mat = mat.Rotated(0, math.Pi/4)
+		mat = mat.Moved(win.Bounds().Center())
+		sprite.SetMatrix(mat)
+		sprite.Draw(win)
+
+		win.Update()
+	}
+```
+
+Also, let's remove that scaling, why won't need it right now.
+
+```go
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	win.Clear(colornames.Firebrick)
+
+	for !win.Closed() {
+		mat := pixel.IM
+		mat = mat.Rotated(0, math.Pi/4)
+		mat = mat.Moved(win.Bounds().Center())
+		sprite.SetMatrix(mat)
+		sprite.Draw(win)
+
+		win.Update()
+	}
+```
+
+Now, we're going to make our gopher rotate round the clock. To accomplish that, in each frame, our sprite has to be rotated a little more than it was in the previous frame. For that, we'll introduce a new variable called `angle`, that will carry the angle of rotation.
+
+```go
+	angle := 0.0
+
+	for !win.Closed() {
+		angle += 0.05
+
+		mat := pixel.IM
+		mat = mat.Rotated(0, angle)
+		mat = mat.Moved(win.Bounds().Center())
+		sprite.SetMatrix(mat)
+		sprite.Draw(win)
+
+		win.Update()
+	}
+```
+
+At the beginning, the angle will be 0, no rotation. In each frame, we increase the angle by 0.05 radians and draw the rotated sprite, easy. Let's run the code!
+
+[[images/03_moving_scaling_and_rotating_with_matrix_no_clear.png]]
+
+Oh, that's surprisingly beautiful! Not what we wanted though. The problem is, that we successively draw the sprite, but only clear the window once, before the main loop. We need to clear it before every frame this time.
+
+```go
+	sprite := pixel.NewSprite(pic, pic.Bounds())
+
+	angle := 0.0
+
+	for !win.Closed() {
+		angle += 0.05
+
+		win.Clear(colornames.Firebrick)
+
+		mat := pixel.IM
+		mat = mat.Rotated(0, angle)
+		mat = mat.Moved(win.Bounds().Center())
+		sprite.SetMatrix(mat)
+		sprite.Draw(win)
+
+		win.Update()
+	}
+```
+
+Now everything works as expected.
+
+[[images/03_moving_scaling_and_rotating_with_matrix_clear.png]]
+
+## Improvements
+
