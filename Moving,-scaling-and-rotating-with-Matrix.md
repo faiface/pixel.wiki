@@ -331,7 +331,7 @@ Up until now, we've done all of our drawing before the main loop. If we want to 
 	}
 ```
 
-Also, let's remove that scaling, why won't need it right now.
+Also, let's remove that scaling, we won't need it this time.
 
 ```go
 	sprite := pixel.NewSprite(pic, pic.Bounds())
