@@ -112,7 +112,7 @@ Now it's time to run the program. What you'll see is a black 1024x768 window. Wh
 
 [[images/01_creating_a_window_black.png]]
 
-## Improvements
+## VSync
 
 You'll notice, that the window does not move very smoothly and also, our program consumes a lot of CPU. That's because we're calling the `win.Update` method as fast as we can, we're pretty much calling it all the time. That's not necessary at all, most games refresh the screen (call `win.Update`) 60 times per second and some even do it only 30 times per second. The most reasonable thing is to update the window at the same rate as is the refresh rate of your monitor, which is usually 60hz (60 times per second). To enable this, we have to set the `VSync` field in the `cfg`.
 
@@ -125,6 +125,8 @@ cfg := pixelgl.WindowConfig{
 ```
 
 Now our window updates only as often as the monitor refreshes, which is enough.
+
+# Background color
 
 We'll do one more improvement. Black window is boring. How about a firebrick one? Or skyblue? There's a package `"golang.org/x/image/colornames"`, which provides all of these colors and many more. Just go get it!
 
