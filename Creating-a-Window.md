@@ -126,7 +126,7 @@ cfg := pixelgl.WindowConfig{
 
 Now our window updates only as often as the monitor refreshes, which is enough.
 
-# Background color
+## Background color
 
 We'll do one more improvement. Black window is boring. How about a firebrick one? Or skyblue? There's a package `"golang.org/x/image/colornames"`, which provides all of these colors and many more. Just go get it!
 
