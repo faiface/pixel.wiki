@@ -397,7 +397,7 @@ Now everything works as expected.
 
 [[images/03_moving_scaling_and_rotating_with_matrix_clear.png]]
 
-## Improvements
+## Delta time
 
 There's one little technical problem with our rotation. The observable speed of the rotation might not be consistent. Why is that? In each frame, we increment the angle by 0.05. This would be fine if each frame took the exact same amount of time. However, that might not be true. For example, try disabling VSync. It becomes really inconsistent.
 
