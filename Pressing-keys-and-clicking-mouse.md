@@ -2,7 +2,7 @@ In this part, we'll learn how to handle keyboard and mouse input from the player
 
 ## Starting off
 
-So far, we've learned how to create windows, load pictures and draw sprites, even move them. But we didn't have any control over them, except for through the code. That's about to change right now. Let's start with this code, you should be able to understand every single line of it, by now.
+So far, we've learned how to create windows, load pictures and draw sprites, even move them. But we didn't have any control over them, except through the code. That's about to change right now. Let's start with this code, you should be able to understand every single line of it, by now.
 
 ```go
 package main
