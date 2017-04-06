@@ -73,7 +73,7 @@ Download the spritesheet to the directory of your program and let's go! First, w
 
 	win.SetSmooth(true)
 
-	trees, err := loadPicture("trees.png")
+	spritesheet, err := loadPicture("trees.png")
 	if err != nil {
 		panic(err)
 	}
@@ -84,12 +84,12 @@ Now, let's just go ahead and draw one of the trees in the spritesheet. How do we
 Here, we create a sprite that draws the lower-left tree from the spritesheet and draw it to the center of the screen.
 
 ```go
-	treesSpritesheet, err := loadPicture("trees.png")
+	spritesheet, err := loadPicture("trees.png")
 	if err != nil {
 		panic(err)
 	}
 
-	tree := pixel.NewSprite(treesSpritesheet, pixel.R(0, 0, 32, 32))
+	tree := pixel.NewSprite(spritesheet, pixel.R(0, 0, 32, 32))
 	tree.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
 
 	for !win.Closed() {
@@ -108,7 +108,7 @@ Let's run the code!
 Oh sure, the tree it very tiny because we didn't scale it up. Let's fix that right away!
 
 ```go
-	tree := pixel.NewSprite(treesSpritesheet, pixel.R(0, 0, 32, 32))
+	tree := pixel.NewSprite(spritesheet, pixel.R(0, 0, 32, 32))
 	tree.SetMatrix(pixel.IM.Scaled(0, 16).Moved(win.Bounds().Center()))
 ```
 
