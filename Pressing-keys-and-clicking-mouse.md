@@ -142,6 +142,8 @@ Much better! We'd like to be able to draw all types of trees, not just this one.
 	}
 ```
 
+Here we cycle through all of the rectangles of the trees in the spritesheet. Note, that we cycle from `Min` to `Max` of the spritesheet bounds. Never rely on an assumption that bounds start at (0, 0). It might not be true.
+
 Now replace this line
 
 ```go
