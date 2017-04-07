@@ -57,7 +57,7 @@ func main() {
 
 ## Spritesheet
 
-Today, we'll be planting trees, but we'll get clever about it. Instead of having a separate PNG file for each tree, we're going to use this spritesheet.
+Today, we'll be planting trees, but we'll get clever about it. Instead of having a separate PNG file for each type of tree, we're going to use this spritesheet.
 
 [[images/trees.png]]
 
@@ -126,4 +126,100 @@ Let's run the code now!
 
 [[images/04_pressing_keys_and_clicking_mouse_pixely.png]]
 
-Much better!
+Much better! We'd like to be able to draw all types of trees, not just this one. For that we'll create a slice of rectangles. Each rectangle in this slice will be the portion of one of the trees. Since each tree is 32x32 pixels and they're packed together as tightly as possible, it's very easy.
+
+```go
+	spritesheet, err := loadPicture("trees.png")
+	if err != nil {
+		panic(err)
+	}
+
+	var treesFrames []pixel.Rect
+	for x := spritesheet.Bounds().Min.X(); x < spritesheet.Bounds().Max.X(); x += 32 {
+		for y := spritesheet.Bounds().Min.Y(); y < spritesheet.Bounds().Max.Y(); y += 32 {
+			treesFrames = append(treesFrames, pixel.R(x, y, x+32, y+32))
+		}
+	}
+```
+
+Now replace this line
+
+```go
+	tree := pixel.NewSprite(spritesheet, pixel.R(0, 0, 32, 32))
+```
+
+with this one
+
+```go
+	tree := pixel.NewSprite(spritesheet, treesFrames[6])
+```
+
+See for yourself, that it works good.
+
+## Mouse
+
+Now that we've got the spritesheet of trees set up, we can go ahead and plant them using mouse!
+
+[Window](https://godoc.org/github.com/faiface/pixel/pixelgl#Window) has got a few methods for dealing with the user input. For example, [win.Pressed](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.Pressed) checks whether a key on the keyboard or a button on the mouse is currently pressed down.
+
+However, that's not what we want right now. We only want to plant a new tree when the user clicks the mouse. For that, we can use [win.JustPressed](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.JustPressed) which only checks whether a key or a mouse button has just been pressed down.
+
+_Just pressed means pressed somewhere between the previous and last call to `win.Update`._
+
+There's also one more important method, [win.MousePosition](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.MousePosition), which returns the position of the mouse inside the window.
+
+With this knowledge, we can progress and type some code. First of all, let's delete all the lines dealing with the sprite we used to test whether our spritesheet works.
+
+```go
+	tree := pixel.NewSprite(spritesheet, treesFrames[6])                // delete
+	tree.SetMatrix(pixel.IM.Scaled(0, 16).Moved(win.Bounds().Center())) // delete
+
+	for !win.Closed() {
+		win.Clear(colornames.Whitesmoke)
+
+		tree.Draw(win)                                              // delete
+
+		win.Update()
+	}
+```
+
+Now, since we'll be planting many trees, we need to store them somewhere. Let's add an initially empty slice of tree sprites.
+
+```go
+	var trees []*pixel.Sprite
+
+	for !win.Closed() {
+		win.Clear(colornames.Whitesmoke)
+
+		win.Update()
+	}
+```
+
+Finally, we add the code to actually plant them!
+
+```go
+	for !win.Closed() {
+		if win.JustPressed(pixelgl.MouseButtonLeft) {
+			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
+			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(win.MousePosition()))
+			trees = append(trees, tree)
+		}
+```
+
+Here we create a new sprite with a random tree image from the spritesheet, scale it up four time, set it's position to the current position of the mouse, and add it to the slice of all trees.
+
+One more thing, we need to draw the trees to the window.
+
+```go
+		win.Clear(colornames.Whitesmoke)
+
+		for _, tree := range trees {
+			tree.Draw(win)
+		}
+
+		win.Update()
+```
+
+Perfect! Run the code and try clicking around to see that everything works!
+
+[[images/04_pressing_keys_and_clicking_mouse_planting.png]]
