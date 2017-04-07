@@ -79,7 +79,7 @@ Download the spritesheet to the directory of your program and let's go! First, w
 	}
 ```
 
-Now, let's just go ahead and draw one of the trees in the spritesheet. How do we do that? Remember, [sprite constructor](https://godoc.org/github.com/faiface/pixel#NewSprite) takes two arguments: the actual picture and a rectangle, which specifies, which portion (frame) from the picture we want to draw. So, it's fairly easy, since we know that each tree in the spritesheet is 32x32 pixels large.
+Now, let's just go ahead and draw one of the trees from the spritesheet. How do we do that? Remember, [sprite constructor](https://godoc.org/github.com/faiface/pixel#NewSprite) takes two arguments: the actual picture and a rectangle, which specifies, which portion (frame) from the picture we want to draw. So, it's fairly easy, since we know that each tree in the spritesheet is 32x32 pixels large.
 
 Here, we create a sprite that draws the lower-left tree from the spritesheet and draw it to the center of the screen.
 
