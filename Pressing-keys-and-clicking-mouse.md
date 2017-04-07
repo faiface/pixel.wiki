@@ -208,7 +208,7 @@ Finally, we add the code to actually plant them!
 		}
 ```
 
-Here we create a new sprite with a random tree image from the spritesheet, scale it up four time, set it's position to the current position of the mouse, and add it to the slice of all trees.
+Here we create a new sprite with a random tree image from the spritesheet, scale it up four times, set it's position to the current position of the mouse, and add it to the slice of all trees.
 
 One more thing, we need to draw the trees to the window.
 
