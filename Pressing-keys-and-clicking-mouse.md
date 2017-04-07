@@ -221,3 +221,5 @@ One more thing, we need to draw the trees to the window.
 ```
 
 Perfect! Run the code and try clicking around to see that everything works!
+
+[[images/04_pressing_keys_and_clicking_mouse_planting.png]]
