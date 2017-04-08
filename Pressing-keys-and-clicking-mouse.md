@@ -312,7 +312,7 @@ First we create a new variable, the speed of the camera in pixels per second.
 ```go
 	var (
 		camPos   = pixel.V(0, 0)
-		camSpeed = 300
+		camSpeed = 500.0
 		trees    []*pixel.Sprite
 	)
 ```
