@@ -303,4 +303,51 @@ Now everything works!
 
 ## Moving the camera
 
-Static camera is kind of pointless, let's get it moving.
+Static camera is kind of pointless, let's get it moving. All we really need to do is to change the position of the camera when the user presses the arrow keys on the keyboard.
+
+As we've learned in the [previous part](https://github.com/faiface/pixel/wiki/Moving,-scaling-and-rotating-with-Matrix), moving anything by a fixed offset in each frame is not a good idea, because it leads to inconsistencies. Instead, it's good to incorporate the delta time into the movement.
+
+First we create a new variable, the speed of the camera in pixels per second.
+
+```go
+	var (
+		camPos   = pixel.V(0, 0)
+		camSpeed = 300
+		trees    []*pixel.Sprite
+	)
+```
+
+Second, we add the code to measure the delta time.
+
+```go
+	last := time.Now()
+	for !win.Closed() {
+		dt := time.Since(last).Seconds()
+		last = time.Now()
+
+		cam := pixel.IM.Moved(win.Bounds().Center() - camPos)
+		win.SetMatrix(cam)
+```
+
+Finally, we add the camera control code. We ask individually for each arrow key and perform the appropriate camera movement.
+
+```go
+		if win.Pressed(pixelgl.KeyLeft) {
+			camPos -= pixel.X(camSpeed * dt)
+		}
+		if win.Pressed(pixelgl.KeyRight) {
+			camPos += pixel.X(camSpeed * dt)
+		}
+		if win.Pressed(pixelgl.KeyDown) {
+			camPos -= pixel.Y(camSpeed * dt)
+		}
+		if win.Pressed(pixelgl.KeyUp) {
+			camPos += pixel.Y(camSpeed * dt)
+		}
+
+		win.Clear(colornames.Forestgreen)
+```
+
+Remember what `pixel.X` and `pixel.Y` do? Function `pixel.X` constructs a vector with the given X coordinate and zero Y coordinate. Function `pixel.Y` does the same for the Y coordinate. This way, we can nicely adjust the camera position in each axis individually.
+
+Run the code, plant some trees and try pressing the arrow keys. If you didn't mess up anything, the camera should be moving around. Yay!
