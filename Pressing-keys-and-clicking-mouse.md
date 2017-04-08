@@ -381,10 +381,10 @@ Zoom level of 1 means no zoom. Zoom level of 2 means zoomed 2x, and so on, you g
 
 We set it to 1.2, which means, that when the user scrolls the wheel by one unit, the camera zooms in or out by 20%.
 
-Now we incorporate the zooming into the camera matrix.
+Now we incorporate the zooming into the camera matrix. Note, that we need to zoom around the camera position.
 
 ```go
-		cam := pixel.IM.Scaled(0, camZoom).Moved(win.Bounds().Center() - camPos)
+		cam := pixel.IM.Scaled(camPos, camZoom).Moved(win.Bounds().Center() - camPos)
 		win.SetMatrix(cam)
 ```
 
@@ -475,7 +475,7 @@ func run() {
 		dt := time.Since(last).Seconds()
 		last = time.Now()
 
-		cam := pixel.IM.Scaled(0, camZoom).Moved(win.Bounds().Center() - camPos)
+		cam := pixel.IM.Scaled(camPos, camZoom).Moved(win.Bounds().Center() - camPos)
 		win.SetMatrix(cam)
 
 		if win.JustPressed(pixelgl.MouseButtonLeft) {
