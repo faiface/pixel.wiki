@@ -348,6 +348,6 @@ Finally, we add the camera control code. We ask individually for each arrow key 
 		win.Clear(colornames.Forestgreen)
 ```
 
-Remember what `pixel.X` and `pixel.Y` did? Function `pixel.X` constructs a vector with the given X coordinate and zero Y coordinate. Function `pixel.Y` does the same for the Y coordinate. This way, we can nicely adjust the camera position in each axis individually.
+Remember what [pixel.X](https://godoc.org/github.com/faiface/pixel#X) and [pixel.Y](https://godoc.org/github.com/faiface/pixel#Y) did? Function `pixel.X` constructs a vector with the given X coordinate and zero Y coordinate. Function `pixel.Y` does the same for the Y coordinate. This way, we can nicely adjust the camera position in each axis individually.
 
 Run the code, plant some trees and try pressing the arrow keys. If you didn't mess anything up, the camera should be moving around. Yay!
