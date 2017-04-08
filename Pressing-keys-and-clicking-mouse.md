@@ -208,7 +208,9 @@ Finally, we add the code to actually plant them!
 		}
 ```
 
-Here we create a new sprite with a random tree image from the spritesheet, scale it up four times, set it's position to the current position of the mouse, and add it to the slice of all trees.
+Here we use the `win.JustPressed` method, which takes one argument: the button we want to check. It returns true if the button was just pressed down. Here's the list of [all available buttons](https://godoc.org/github.com/faiface/pixel/pixelgl#pkg-constants).
+
+If the mouse actually got pressed, we create a new sprite with a random tree image from the spritesheet, scale it up four times, set it's position to the current position of the mouse, and add it to the slice of all trees.
 
 One more thing, we need to draw the trees to the window.
 
@@ -233,3 +235,72 @@ Finally, let's change that dull industrial background. We're in the forest man!
 ```
 
 [[images/04_pressing_keys_and_clicking_mouse_forestgreen.png]]
+
+## Game space and screen space
+
+Before we add the camera, we need to understand another game development concept: game space and screen space. In case you're already familiar with this concept, feel free to skip this section.
+
+Each object in a game is located somewhere in the game world. Some objects may move. The game world is usually too large to fit on the screen. That's why the player only sees a part of the world at any moment. The portion of the world that the player sees is determined by the camera.
+
+Now, let's consider our trees. They are planted once and never move since. However, when the camera moves, the trees move all over the screen in the opposite direction to the movement of the camera. They move on the screen although they're static within the game.
+
+Game space determines positions of objects inside the game. Our trees never move within the game space. Their position in the game space is constant, static. However, camera determines where on the screen they're located.
+
+Screen space determines positions of objects on the screen. This position is affected by the camera.
+
+In order to simulate a camera, we need to be able to translate between the game space and the screen space. Given a position in the game space, we need to calculate where on the screen it is located. Given a position on the screen, we need to calculate the position in the game the position on the screen corresponds to.
+
+That's where matrices come handy again.
+
+## Camera
+
+Now, we're ready to add the camera to look around our forest. For that, we'll create a new variable that stores the position of the camera in game space.
+
+```go
+	var (
+		camPos = pixel.V(0, 0)
+		trees  []*pixel.Sprite
+	)
+
+	for !win.Closed() {
+```
+
+The position of the camera determines the position in the game space that should be located at the center of the screen.
+
+Now we somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Canvas.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
+
+Let's add the camera matrix!
+
+```go
+	for !win.Closed() {
+		cam := pixel.IM.Moved(win.Bounds().Center() - camPos)
+		win.SetMatrix(cam)
+
+		if win.JustPressed(pixelgl.MouseButtonLeft) {
+```
+
+All that the camera matrix does is that it moves the camera position to the center of the screen, which is what we want. Try running the code now!
+
+[[images/04_pressing_keys_and_clicking_mouse_no_unproject.png]]
+
+Ugh, the planting is now totally off, clicking does not plant under the mouse any more! That makes sense. The center of the screen is the positon (512, 384) in the screen space. The `win.MousePosition` method returns the position of the mouse in the screen space. However, we're planting the trees in the game space. Where in the game space is the position (512, 384) located. Well, exactly there, but since the position of the camera is at (0, 0), this far from the center of the screen. We need to be able to take a screen position and determine it's equivalent in the game space. 
+With Pixel, this is very easy.
+
+Matrix comes with a pair of handy methods: [Project](https://godoc.org/github.com/faiface/pixel#Matrix.Project) and [Unproject](https://godoc.org/github.com/faiface/pixel#Matrix.Unproject). `Project` takes a vector and transforms it by the matrix. `Unproject` does the opposite.
+
+Our camera matrix transforms positions from the game space into the screen space. We want to transform the mouse position in the screen space into the game space. That's why we need to use `Unproject`.
+
+```go
+		if win.JustPressed(pixelgl.MouseButtonLeft) {
+			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
+			mouse := cam.Unproject(win.MousePosition())
+			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(mouse))
+			trees = append(trees, tree)
+		}
+```
+
+Now everything works!
+
+## Moving the camera
+
+Static camera is kind of pointless, let's get it moving.
