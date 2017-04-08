@@ -350,4 +350,4 @@ Finally, we add the camera control code. We ask individually for each arrow key 
 
 Remember what `pixel.X` and `pixel.Y` do? Function `pixel.X` constructs a vector with the given X coordinate and zero Y coordinate. Function `pixel.Y` does the same for the Y coordinate. This way, we can nicely adjust the camera position in each axis individually.
 
-Run the code, plant some trees and try pressing the arrow keys. If you didn't mess up anything, the camera should be moving around. Yay!
+Run the code, plant some trees and try pressing the arrow keys. If you didn't mess anything up, the camera should be moving around. Yay!
