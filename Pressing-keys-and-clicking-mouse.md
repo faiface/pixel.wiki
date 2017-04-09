@@ -208,7 +208,7 @@ Finally, we add the code to actually plant them!
 		}
 ```
 
-Here we use the `win.JustPressed` method, which takes one argument: the button we want to check. It returns true if the button was just pressed down. Here's the list of [all available buttons](https://godoc.org/github.com/faiface/pixel/pixelgl#pkg-constants).
+Here we use the `win.JustPressed` method, which takes one argument: the button we want to check. It returns true if the button was just pressed down. Here's the [list of all available buttons](https://godoc.org/github.com/faiface/pixel/pixelgl#pkg-constants).
 
 If the mouse actually got pressed, we create a new sprite with a random tree image from the spritesheet, scale it up four times, set it's position to the current position of the mouse, and add it to the slice of all trees.
 
