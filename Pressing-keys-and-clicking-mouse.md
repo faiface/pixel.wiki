@@ -166,7 +166,7 @@ Now that we've got the spritesheet of trees set up, we can go ahead and plant th
 
 However, that's not what we want right now. We only want to plant a new tree when the user clicks the mouse. For that, we can use [win.JustPressed](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.JustPressed) which only checks whether a key or a mouse button has just been pressed down.
 
-_Just pressed means pressed somewhere between the previous and last call to `win.Update`._
+_Just pressed means changed from released to pressed somewhere between the previous and last call to `win.Update`._
 
 There's also one more important method, [win.MousePosition](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.MousePosition), which returns the position of the mouse inside the window.
 
