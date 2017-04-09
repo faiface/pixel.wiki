@@ -283,7 +283,7 @@ All that the camera matrix does is that it moves the camera position to the cent
 
 [[images/04_pressing_keys_and_clicking_mouse_no_unproject.png]]
 
-Ugh, the planting is now totally off, clicking does not plant under the mouse any more! That makes sense. The center of the screen is the positon (512, 384) in the screen space. The `win.MousePosition` method returns the position of the mouse in the screen space. However, we're planting the trees in the game space. Where in the game space is the position (512, 384) located. Well, exactly there, but since the position of the camera is at (0, 0), this far from the center of the screen. We need to be able to take a screen position and determine it's equivalent in the game space. 
+Ugh, the planting is now totally off, clicking does not plant under the mouse any more! That makes sense. The center of the screen is the positon (512, 384) in the screen space. The `win.MousePosition` method returns the position of the mouse in the screen space. However, we're planting the trees in the game space. Where in the game space is the position (512, 384) located. Well, exactly there, but since the position of the camera is at (0, 0), it's far from the center of the screen. We need to be able to take a screen position and determine it's equivalent in the game space. 
 With Pixel, this is very easy.
 
 Matrix comes with a pair of handy methods: [Project](https://godoc.org/github.com/faiface/pixel#Matrix.Project) and [Unproject](https://godoc.org/github.com/faiface/pixel#Matrix.Unproject). `Project` takes a vector and transforms it by the matrix. `Unproject` does the opposite.
