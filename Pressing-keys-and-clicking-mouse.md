@@ -267,7 +267,7 @@ Now, we're ready to add the camera to look around our forest. For that, we'll cr
 
 The position of the camera determines the position in the game space that should be located at the center of the screen.
 
-Now we somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Canvas.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
+Now we need to somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Canvas.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
 
 Let's add the camera matrix!
 
