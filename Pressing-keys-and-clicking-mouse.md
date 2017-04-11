@@ -112,7 +112,7 @@ Oh sure, the tree it very tiny because we didn't scale it up. Let's fix that rig
 	tree.SetMatrix(pixel.IM.Scaled(0, 16).Moved(win.Bounds().Center()))
 ```
 
-
+[[images/04_pressing_keys_and_clicking_mouse_blurry.png]]
 
 That's better, but it's not good either. The tree is really blurry. That's because we've told the window to draw pictures smoothly. When they get scaled up, they end up looking like this. With pixel art, this is far from appropriate. We need to disable it.
 
