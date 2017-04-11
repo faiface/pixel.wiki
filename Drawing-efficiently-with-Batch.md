@@ -1,1 +1,1 @@
-TODO
+In this part, we'll learn how to increase the performance of drawing using the [Batch](https://godoc.org/github.com/faiface/pixel#Batch).

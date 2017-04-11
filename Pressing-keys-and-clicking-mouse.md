@@ -114,7 +114,7 @@ Oh sure, the tree it very tiny because we didn't scale it up. Let's fix that rig
 
 [[images/04_pressing_keys_and_clicking_mouse_blurry.png]]
 
-That's better, but it's not good either. The tree is really blurry. That's because we've told the window to draw pictures smoothly. When they get scaled up, they end up looking like this. When doing pixel art, this is far from appropriate. We need to disable it.
+That's better, but it's not good either. The tree is really blurry. That's because we've told the window to draw pictures smoothly. When they get scaled up, they end up looking like this. With pixel art, this is far from appropriate. We need to disable it.
 
 Just delete this line.
 
@@ -166,7 +166,7 @@ Now that we've got the spritesheet of trees set up, we can go ahead and plant th
 
 However, that's not what we want right now. We only want to plant a new tree when the user clicks the mouse. For that, we can use [win.JustPressed](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.JustPressed) which only checks whether a key or a mouse button has just been pressed down.
 
-_Just pressed means pressed somewhere between the previous and last call to `win.Update`._
+_Just pressed means changed from released to pressed somewhere between the previous and last call to `win.Update`._
 
 There's also one more important method, [win.MousePosition](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.MousePosition), which returns the position of the mouse inside the window.
 
@@ -208,7 +208,7 @@ Finally, we add the code to actually plant them!
 		}
 ```
 
-Here we use the `win.JustPressed` method, which takes one argument: the button we want to check. It returns true if the button was just pressed down. Here's the list of [all available buttons](https://godoc.org/github.com/faiface/pixel/pixelgl#pkg-constants).
+Here we use the `win.JustPressed` method, which takes one argument: the button we want to check. It returns true if the button was just pressed down. Here's the [list of all available buttons](https://godoc.org/github.com/faiface/pixel/pixelgl#pkg-constants).
 
 If the mouse actually got pressed, we create a new sprite with a random tree image from the spritesheet, scale it up four times, set it's position to the current position of the mouse, and add it to the slice of all trees.
 
@@ -267,7 +267,7 @@ Now, we're ready to add the camera to look around our forest. For that, we'll cr
 
 The position of the camera determines the position in the game space that should be located at the center of the screen.
 
-Now we somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Canvas.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
+Now we need to somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Canvas.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
 
 Let's add the camera matrix!
 
@@ -283,7 +283,7 @@ All that the camera matrix does is that it moves the camera position to the cent
 
 [[images/04_pressing_keys_and_clicking_mouse_no_unproject.png]]
 
-Ugh, the planting is now totally off, clicking does not plant under the mouse any more! That makes sense. The center of the screen is the positon (512, 384) in the screen space. The `win.MousePosition` method returns the position of the mouse in the screen space. However, we're planting the trees in the game space. Where in the game space is the position (512, 384) located. Well, exactly there, but since the position of the camera is at (0, 0), this far from the center of the screen. We need to be able to take a screen position and determine it's equivalent in the game space. 
+Ugh, the planting is now totally off, clicking does not plant under the mouse any more! That makes sense. The center of the screen is the positon (512, 384) in the screen space. The `win.MousePosition` method returns the position of the mouse in the screen space. However, we're planting the trees in the game space. Where in the game space is the position (512, 384) located. Well, exactly there, but since the position of the camera is at (0, 0), it's far from the center of the screen. We need to be able to take a screen position and determine it's equivalent in the game space. 
 With Pixel, this is very easy.
 
 Matrix comes with a pair of handy methods: [Project](https://godoc.org/github.com/faiface/pixel#Matrix.Project) and [Unproject](https://godoc.org/github.com/faiface/pixel#Matrix.Unproject). `Project` takes a vector and transforms it by the matrix. `Unproject` does the opposite.
@@ -351,3 +351,164 @@ Finally, we add the camera control code. We ask individually for each arrow key 
 Remember what [pixel.X](https://godoc.org/github.com/faiface/pixel#X) and [pixel.Y](https://godoc.org/github.com/faiface/pixel#Y) did? Function `pixel.X` constructs a vector with the given X coordinate and zero Y coordinate. Function `pixel.Y` does the same for the Y coordinate. This way, we can nicely adjust the camera position in each axis individually.
 
 Run the code, plant some trees and try pressing the arrow keys. If you didn't mess anything up, the camera should be moving around. Yay!
+
+## Zooming
+
+We'd like to add one more feature to the camera: zoom. Traditionally, zooming is done using the mouse wheel, so we'll do that too.
+
+First, we add another variable to store the zoom level.
+
+```go
+	var (
+		camPos   = pixel.V(0, 0)
+		camSpeed = 500.0
+		camZoom  = 1.0
+		trees    []*pixel.Sprite
+	)
+```
+
+Zoom level of 1 means no zoom. Zoom level of 2 means zoomed 2x, and so on, you get the idea. When zooming in, we multiply the zoom level by some constant, when zooming out, we need to divide it by the same constant. We create another variable analogous to `camSpeed`, except for zooming.
+
+```go
+	var (
+		camPos       = pixel.V(0, 0)
+		camSpeed     = 500.0
+		camZoom      = 1.0
+		camZoomSpeed = 1.2
+		trees        []*pixel.Sprite
+	)
+```
+
+We set it to 1.2, which means, that when the user scrolls the wheel by one unit, the camera zooms in or out by 20%.
+
+Now we incorporate the zooming into the camera matrix. Note, that we need to zoom around the camera position.
+
+```go
+		cam := pixel.IM.Scaled(camPos, camZoom).Moved(win.Bounds().Center() - camPos)
+		win.SetMatrix(cam)
+```
+
+Finally, we need to zoom in and out as the user scrolls the wheel.
+
+There's one method called [win.MouseScroll](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.MouseScroll), which returns a vector. Each axis in this vector represents the scroll amount in that direction by the user. For zooming, we only care about the Y scrolling axis.
+
+When the user scrolls the wheel by one unit, we want to multiply the zoom level once. When the user scrolls by two units, we want to multiply the zoom twice. What we can actually do, is that we power the zoom speed by the scroll amount and multiply the zoom level by the result. Let's do that!
+
+```go
+		if win.Pressed(pixelgl.KeyUp) {
+			camPos += pixel.Y(camSpeed * dt)
+		}
+		camZoom *= math.Pow(camZoomSpeed, win.MouseScroll().Y())
+```
+
+Let's run the code! Plant some trees and scroll the wheel!
+
+[[images/04_pressing_keys_and_clicking_mouse_zoom_in.png]]
+
+[[images/04_pressing_keys_and_clicking_mouse_zoom_out.png]]
+
+Here's the whole code of the program from this part.
+
+```go
+package main
+
+import (
+	"image"
+	"math"
+	"math/rand"
+	"os"
+	"time"
+
+	_ "image/png"
+
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/pixelgl"
+	"golang.org/x/image/colornames"
+)
+
+func loadPicture(path string) (pixel.Picture, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	img, _, err := image.Decode(file)
+	if err != nil {
+		return nil, err
+	}
+	return pixel.PictureDataFromImage(img), nil
+}
+
+func run() {
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+		VSync:  true,
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	spritesheet, err := loadPicture("trees.png")
+	if err != nil {
+		panic(err)
+	}
+
+	var treesFrames []pixel.Rect
+	for x := spritesheet.Bounds().Min.X(); x < spritesheet.Bounds().Max.X(); x += 32 {
+		for y := spritesheet.Bounds().Min.Y(); y < spritesheet.Bounds().Max.Y(); y += 32 {
+			treesFrames = append(treesFrames, pixel.R(x, y, x+32, y+32))
+		}
+	}
+
+	var (
+		camPos       = pixel.V(0, 0)
+		camSpeed     = 500.0
+		camZoom      = 1.0
+		camZoomSpeed = 1.2
+		trees        []*pixel.Sprite
+	)
+
+	last := time.Now()
+	for !win.Closed() {
+		dt := time.Since(last).Seconds()
+		last = time.Now()
+
+		cam := pixel.IM.Scaled(camPos, camZoom).Moved(win.Bounds().Center() - camPos)
+		win.SetMatrix(cam)
+
+		if win.JustPressed(pixelgl.MouseButtonLeft) {
+			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
+			mouse := cam.Unproject(win.MousePosition())
+			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(mouse))
+			trees = append(trees, tree)
+		}
+		if win.Pressed(pixelgl.KeyLeft) {
+			camPos -= pixel.X(camSpeed * dt)
+		}
+		if win.Pressed(pixelgl.KeyRight) {
+			camPos += pixel.X(camSpeed * dt)
+		}
+		if win.Pressed(pixelgl.KeyDown) {
+			camPos -= pixel.Y(camSpeed * dt)
+		}
+		if win.Pressed(pixelgl.KeyUp) {
+			camPos += pixel.Y(camSpeed * dt)
+		}
+		camZoom *= math.Pow(camZoomSpeed, win.MouseScroll().Y())
+
+		win.Clear(colornames.Forestgreen)
+
+		for _, tree := range trees {
+			tree.Draw(win)
+		}
+
+		win.Update()
+	}
+}
+
+func main() {
+	pixelgl.Run(run)
+}
+```
