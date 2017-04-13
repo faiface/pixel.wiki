@@ -82,7 +82,7 @@ func main() {
 
 ## Measuring FPS
 
-Before we really dive into the art of optimization, we need to be able to somehow measure how fast our program is. Optimizing without that knowledge is not really very reliable. Never optimize when you don't know what's slow.
+Before we really dive into the art of optimization, we need to be able to somehow measure how fast our program is. Optimizing without that knowledge is not really very reliable. Never optimize if you don't know what's slow.
 
 A common way to measure the performance of a video game is the FPS, which stands for "frames per second". It's basically the number of times per second we manage call `win.Update`. With VSync enabled, this should be at most the refresh rate of your monitor, but if we disable it, we can get much higher numbers.
 
