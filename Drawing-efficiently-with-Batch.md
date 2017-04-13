@@ -97,7 +97,7 @@ So first, let's disable VSync.
 	win, err := pixelgl.NewWindow(cfg)
 ```
 
-Now, let's go ahead and measure the number of frames per second. What we'll do is that we set up a counter. We're going to increment this counter by one each frame. Additionally, we set up a ticker from the standard `"time"` package to tick every second. This ticker sends a value on a channel every second. We're going to use a `select` statement to figure out, when a second passes. When it does, we just display the accumulated number of frames in the window's title and reset the counter. Easy, right? Let's do it!
+Now, let's go ahead and measure the number of frames per second. What we'll do is that we set up a counter. We're going to increment this counter by one each frame. Additionally, we set up a ticker from the standard `"time"` package to tick every second. This ticker sends a value on a channel every second. We're going to use the `select` statement to figure out when a second passes. When it does, we just display the accumulated number of frames in the window's title and reset the counter. Easy, right? Let's do it!
 
 ```go
 	var (
