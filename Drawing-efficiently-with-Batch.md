@@ -181,7 +181,7 @@ Now, we need to draw our sprites to the batch. It's actually really simple.
 
 First, we need to clear the batch. If we didn't do that, the trees would keep accumulating in the batch forever and we would run out of memory soon. Then, instead of drawing the sprites directly to the window, we draw them to the batch. This little magic is made possible thanks to the [Target](https://godoc.org/github.com/faiface/pixel#Target) interface. Both window and batch are targets, which makes it possible to draw sprites on them. Finally, we draw the accumulated sprites onto the window.
 
-If we run the code now, we notice, that the FPS is not really going down. We can't click fast enough to create the amount of sprites necessary for our program to run out of breath. To test the performance our program further, we need to be able to draw sprites faster in order to draw a lot more of them. So, let's make a tree brush!
+If we run the code now, we notice, that the FPS is not really going down. We can't click fast enough to create the amount of sprites necessary for our program to run out of breath. To test the performance of our program further, we need to be able to draw sprites faster in order to draw a lot more of them. So, let's make a tree brush!
 
 Replace this
 
