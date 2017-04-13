@@ -165,7 +165,7 @@ Let's create our Batch.
 
 Now, that's not too simple. Let's break it down. The [NewBatch](https://godoc.org/github.com/faiface/pixel#NewBatch) constructor takes two arguments.
 
-The first one is a little cryptic, it actually is the container that the Batch will use to accumulate the triangles it will subsequently draw. The simplest and sufficient container here is [TrianglesData](https://godoc.org/github.com/faiface/pixel#TrianglesData), but we could use our own type of container if we wanted to. If you don't understand, don't worry too much, the theory behind that is not too important for basic usage.
+The first one is a little cryptic, it actually is the container that the Batch will use to accumulate the triangles (a sprite consists of two triangles) it will subsequently draw. The simplest and sufficient container here is [TrianglesData](https://godoc.org/github.com/faiface/pixel#TrianglesData), but we could use our own type of container if we wanted to. If you don't understand, don't worry too much, the theory behind that is not too important for basic usage.
 
 The second one is the picture we'll be using with the batch. If we attempted to draw a sprite with a different picture onto the batch, our program would panic.
 
