@@ -236,7 +236,7 @@ And finally, we draw the batch to the window.
 		win.Update()
 ```
 
-Now the program does not seem to be running out of breath at all! The FPS will drop when drawing sure, that's because the batch needs to send the data to OpenGL. But with the mouse released, I couldn't draw enough trees to force the program to run at low FPS. Great!
+Now the program does not seem to be running out of breath at all! Great!
 
 Here's the whole code from this part.
 
