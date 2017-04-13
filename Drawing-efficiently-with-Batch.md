@@ -124,7 +124,7 @@ First, we set up the variables. Variable `frames` is the counter and `second` is
 	}
 ```
 
-Here, we just increment the frames counter. Then, if a second passed, we put the FPS number in the title of the window and reset the counter. The `default` clause is very important here. Without it, we'd wait on the `select` statement until the `second` channel sends a value.
+Here, we just increment the `frames` counter. Then, if a second passed, we put the FPS number in the title of the window and reset the counter. The `default` clause is very important here. Without it, we'd wait on the `select` statement until the `second` channel sends a value.
 
 Let's run the program to see that this works!
 
