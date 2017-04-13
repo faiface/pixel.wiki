@@ -2,7 +2,7 @@ In this part, we'll learn how to increase the performance of drawing using the [
 
 ## Previous part
 
-In the [previous part](https://github.com/faiface/pixel/wiki/Pressing-keys-and-clicking-mouse), we've created a pretty nice program for planting trees. But what happens if we plant a lot of trees? As it turns out, our program will become quite slow, lagging and poorly responding.
+In the [previous part](https://github.com/faiface/pixel/wiki/Pressing-keys-and-clicking-mouse), we've created a pretty nice program for planting trees. But what happens if we plant a lot of trees? As it turns out, our program becomes quite slow, lagging and poorly responding.
 
 So, let's start off with the code we've created and figure out how to make it more efficient.
 
