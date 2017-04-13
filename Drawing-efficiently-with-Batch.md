@@ -150,7 +150,7 @@ does more and more draw calls each frame as the number of trees increases. That 
 
 ## Batch
 
-[Batch](https://godoc.org/github.com/faiface/pixel#Batch) is a type that let's us accumulate many sprites (and other objects, but for now sprites) and draw them all at once using a single draw call. The only limitation is, that we can only use one [Picture](https://godoc.org/github.com/faiface/pixel#Picture) within one Batch.
+[Batch](https://godoc.org/github.com/faiface/pixel#Batch) is a type that let's us accumulate many sprites (and other objects, but for now sprites) and draw them all at once using a single draw call. The only limitation is, that we can only use one [Picture](https://godoc.org/github.com/faiface/pixel#Picture) within one Batch. That's not a problem for us, since we use a spritesheet. All of our trees use the same picture.
 
 Let's create our Batch.
 
