@@ -1,1 +1,1 @@
-TODO
+So far we've only been drawing sprites. What about circles, triangles, rectangles and others? That's what we'll do in this part.
