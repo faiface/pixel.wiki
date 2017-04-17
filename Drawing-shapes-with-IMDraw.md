@@ -42,4 +42,4 @@ The benefit of the immediate mode is the full control and flexibility. Want to h
 
 The benefit of the retained mode is the performance and easier optimizations on the library side. The drawback is that it's harder to use and less flexible.
 
-Pixel uses a mixture of both of these styles. It allow creating and retaining sprites, but doesn't manage the drawing. Instead, it's up to you to draw them on the screen. This approach gives both the flexibility and performance.
+Pixel uses a mixture of both of these styles. It allows creating and retaining sprites, but doesn't manage the drawing. Instead, it's up to you to draw them on the screen. This approach gives both the flexibility and performance.
