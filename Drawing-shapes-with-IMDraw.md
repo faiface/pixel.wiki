@@ -132,5 +132,3 @@ And here we draw the result to the screen.
 ```
 
 And here we go!
-
-[[images/06_drawing_shapes_with_imdraw_rgb_triangle.png]]
