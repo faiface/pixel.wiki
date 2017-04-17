@@ -106,3 +106,31 @@ Thus, let's create an `IMDraw` object.
 ```
 
 The [imdraw.New](https://godoc.org/github.com/faiface/pixel/imdraw#New) constructor takes one argument, an optional picture. The picture can be used to draw pictured (or textured, whichever you prefer) polygons. Since we'll only be drawing primitive shapes in this part, we just pass `nil` as the picture.
+
+First, we'll draw the typical OpenGL "hello, world" program. The red-green-blue triangle. It's quite simple with `IMDraw`. Here we draw the triangle to the `imd` object.
+
+```go
+	imd := imdraw.New(nil)
+
+	imd.Color(colornames.Red)
+	imd.Push(pixel.V(200, 100))
+	imd.Color(colornames.Green)
+	imd.Push(pixel.V(800, 100))
+	imd.Color(colornames.Blue)
+	imd.Push(pixel.V(500, 700))
+	imd.Polygon(0)
+```
+
+And here we draw the result to the screen.
+
+```go
+	for !win.Closed() {
+		win.Clear(colornames.Aliceblue)
+		imd.Draw(win)
+		win.Update()
+	}
+```
+
+And here we go!
+
+[[images/06_drawing_shapes_with_imdraw_rgb_triangle.png]]
