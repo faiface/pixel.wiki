@@ -112,11 +112,11 @@ First, we'll draw the typical OpenGL "hello, world" program. The red-green-blue 
 ```go
 	imd := imdraw.New(nil)
 
-	imd.Color(colornames.Red)
+	imd.Color(pixel.RGB(1, 0, 0))
 	imd.Push(pixel.V(200, 100))
-	imd.Color(colornames.Green)
+	imd.Color(pixel.RGB(0, 1, 0))
 	imd.Push(pixel.V(800, 100))
-	imd.Color(colornames.Blue)
+	imd.Color(pixel.RGB(0, 0, 1))
 	imd.Push(pixel.V(500, 700))
 	imd.Polygon(0)
 ```
@@ -134,3 +134,5 @@ And here we draw the result to the screen.
 And here we go!
 
 [[images/06_drawing_shapes_with_imdraw_rgb_triangle.png]]
+
+Ok, it works but we don't really know what's going on. Let's break it down!
