@@ -25,7 +25,7 @@ The other approach, so called retained mode is different. Instead of issuing dra
 
 ```
 create_rectangle(10, 10, 50, 50, red)
-create_rectangle(10, 10, 50, 50, red)
+create_rectangle(50, 50, 100, 100, red)
 circle = create_circle(0, 100, 40, blue)
 
 func update() begin
