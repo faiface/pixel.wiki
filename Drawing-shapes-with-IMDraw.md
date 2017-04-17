@@ -146,3 +146,15 @@ Methods such as [imd.Color](https://godoc.org/github.com/faiface/pixel/imdraw#IM
 The second kind is the [imd.Push](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Push), which takes variable argument: vectors representing the positions of points. This method **pushes points** to the `IMDraw`. The points take all of the currently set properties together with themselves (remembers them). Changing the properties later does not affect any previously pushed points.
 
 The last kind of methods is shape finalizers. These methods include [imd.Line](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Line), [imd.Polygon](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Polygon), [imd.Rectangle](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Rectangle) or [imd.Circle](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Circle). Each of these methods collects all of the pushed points and **draws a shape** according to them. For example, the `imd.Line` method draws a line between the pushed points and `imd.Circle` draws a circle around each of the pushed points. These methods take additional arguments further describing the specific shape.
+
+The drawn shapes are then remembered inside the `IMDraw`, so when we call `imd.Draw(win)`, the `IMDraw` draws all of the drawn shapes to the window.
+
+So, looking back at the triangle code, it's quite easy. We set a color and push a point for each  of the three points in the triangle. Finally, we draw a polygon with the 0 thickness, which means a filled polygon.
+
+## pixel.RGBA
+
+The only part we don't really understand yet about the triangle code is the [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB). As you probably already know, the standard ["image/color"](https://godoc.org/image/color) defines the [color.Color](https://godoc.org/image/color#Color) interface. It's possible to create our own color formats just by implementing this interface.
+
+Pixel does that and implements it's own color format (which you may or might not use, it's up to you): [pixel.RGBA](https://godoc.org/github.com/faiface/pixel#RGBA). It's a alpha-premultiplied RGBA color with `float64` components in range [0, 1] and additional useful methods.
+
+There are two constructors. One is [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB), which creates a fully opaque RGB color. The other one is [pixel.Alpha](https://godoc.org/github.com/faiface/pixel#Alpha) constructor which creates a transparent white color. Creating a transparent RGB color is achieved by creating a opaque RGB color and multiplying it by a transparent white.
