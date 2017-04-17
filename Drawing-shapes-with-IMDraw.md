@@ -48,7 +48,7 @@ With primitive graphics, Pixel takes one more step towards the immediate mode. H
 
 ## IMDraw
 
-There's a package in the Pixel library for drawing primitive graphics called `imdraw`. Let's just get straight to the code. Let's start with the typical Pixel boilerplate.
+There's a package in the Pixel library for drawing primitive graphics called [imdraw](https://godoc.org/github.com/faiface/pixel/imdraw). As the name suggests, it's got something to do with the immediate mode. Let's just get straight to the code. Let's start with the typical Pixel boilerplate.
 
 ```go
 package main
@@ -80,3 +80,29 @@ func main() {
 	pixelgl.Run(run)
 }
 ```
+
+Now we need to import the `imdraw` package.
+
+```go
+import (
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/imdraw"
+	"github.com/faiface/pixel/pixelgl"
+	"golang.org/x/image/colornames"
+)
+```
+
+The `imdraw` package exports a type called [IMDraw](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw). The `IMDraw` object is funny, because it's a retained object that contained methods similar to the immediate mode drawing functions. As we'll see later, this lets us use it in both immediate and retained styles.
+
+Thus, let's create an `IMDraw` object.
+
+```go
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	imd := imdraw.New(nil)
+```
+
+The [imdraw.New](https://godoc.org/github.com/faiface/pixel/imdraw#New) constructor takes one argument, an optional picture. The picture can be used to draw pictured (or textured, whichever you prefer) polygons. Since we'll only be drawing primitive shapes in this part, we just pass `nil` as the picture.
