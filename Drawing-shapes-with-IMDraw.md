@@ -135,4 +135,14 @@ And here we go!
 
 [[images/06_drawing_shapes_with_imdraw_rgb_triangle.png]]
 
-Ok, it works but we don't really know what's going on. Let's break it down!
+Ok, it works but we don't really know what's going on.
+
+## Properties, points, shapes
+
+`IMDraw` is basically a pretty convenient state machine. There are three kinds of methods in `IMDraw`.
+
+Methods such as [imd.Color](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Color), [imd.EndShape](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.EndShape) or [imd.Precision](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.EndShape) **set properties**.
+
+The second kind is the [imd.Push](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Push), which takes variable argument: vectors representing the positions of points. This method **pushes points** to the `IMDraw`. The points take all of the currently set properties together with themselves (remembers them). Changing the properties later does not affect any previously pushed points.
+
+The last kind of methods is shape finalizers. These methods include [imd.Line](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Line), [imd.Polygon](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Polygon), [imd.Rectangle](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Rectangle) or [imd.Circle](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Circle). Each of these methods collects all of the pushed points and **draws a shape** according to them. For example, the `imd.Line` method draws a line between the pushed points and `imd.Circle` draws a circle around each of the pushed points. These methods take additional arguments further describing the specific shape.
