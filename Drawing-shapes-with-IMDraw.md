@@ -1,1 +1,45 @@
 So far we've only been drawing sprites. What about circles, triangles, rectangles and others? That's what we'll do in this part.
+
+## Theory: immediate versus retained
+
+Generally, there are two main ways of approaching graphics.
+
+The, so called, immediate mode let's just let's you issue drawing commands. Each drawing command specifies a kind of object you want to draw along with all of it's parameters. At the beginning of each frame, the screen must be cleared and a new scene must be drawn using the drawing commands. For example, the following pseudo-code draws two squares and a moving circle on the screen.
+
+```
+circle_x = 0
+
+while true do
+    circle_x += 10
+
+    clear_screen(0, 0, 0)
+    draw_rectangle(10, 10, 50, 50, red)
+    draw_rectangle(50, 50, 100, 100, green)
+    draw_circle(circle_x, 100, 40, blue)
+
+    update_screen()
+end
+```
+
+The other approach, so called retained mode is different. Instead of issuing drawing commands, retained mode let's you create objects that are retained and stay on the screen unless destroyed. The drawing itself is managed by the library. Here's the same program written in the retained mode style.
+
+```
+create_rectangle(10, 10, 50, 50, red)
+create_rectangle(10, 10, 50, 50, red)
+circle = create_circle(0, 100, 40, blue)
+
+func update() begin
+    circle.x += 10
+end
+
+on_update(update)
+run_program()
+```
+
+As you can see, we're not in control of the drawing, not even in the control of the main loop. Retained mode is usually event driven. That's why we needed to create an `update` function to move the circle on the screen.
+
+The benefit of the immediate mode is the full control and flexibility. Want to hide an objects? Simply don't draw it. Want to draw one object multiple times? No problem. The drawback is performance since the whole scene has to be submitted to the graphics library each frame.
+
+The benefit of the retained mode is the performance and easier optimizations on the library side. The drawback is that it's harder to use and less flexible.
+
+Pixel uses a mixture of both of these styles. It allow creating and retaining sprites, but doesn't manage the drawing. Instead, it's up to you to draw them on the screen. This approach gives both the flexibility and performance.
