@@ -153,7 +153,7 @@ So, looking back at the triangle code, it's quite easy. We set a color and push 
 
 ## pixel.RGBA
 
-The only part we don't really understand yet about the triangle code is the [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB) function. As you probably already know, the standard ["image/color"](https://godoc.org/image/color) defines the [color.Color](https://godoc.org/image/color#Color) interface. It's possible to create our own color formats just by implementing this interface.
+The only part we don't really understand yet about the triangle code is the [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB) function. As you probably already know, the standard ["image/color"](https://godoc.org/image/color) package defines the [color.Color](https://godoc.org/image/color#Color) interface. It's possible to create our own color formats just by implementing this interface.
 
 Pixel does that and implements it's own color format (which you may or might not use, it's up to you): [pixel.RGBA](https://godoc.org/github.com/faiface/pixel#RGBA). It's a alpha-premultiplied RGBA color with `float64` components in range [0, 1] and additional useful methods.
 
