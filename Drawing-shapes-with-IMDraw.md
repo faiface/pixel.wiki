@@ -186,3 +186,29 @@ Here's how we draw lines. Particularly notice the [EndShape](https://godoc.org/g
 	imd.Push(pixel.V(100, 500), pixel.V(700, 500))
 	imd.Line(30)
 ```
+
+[[images/06_drawing_shapes_with_imdraw_line.png]]
+
+Another shape is circles and ellipses.
+
+```go
+	imd.Color(colornames.Limegreen)
+	imd.Push(pixel.V(500, 500))
+	imd.Circle(300, 50)
+	imd.Color(colornames.Navy)
+	imd.Push(pixel.V(200, 500), pixel.V(800, 500))
+	imd.Ellipse(pixel.V(120, 80), 0)
+```
+
+[[images/06_drawing_shapes_with_imdraw_ellipse.png]]
+
+And a circle arc (ellipse arc is possible too).
+
+```go
+	imd.Color(colornames.Red)
+	imd.EndShape(imdraw.RoundEndShape)
+	imd.Push(pixel.V(500, 350))
+	imd.CircleArc(150, -math.Pi, 0, 30)
+```
+
+[[images/06_drawing_shapes_with_imdraw_arc.png]]
