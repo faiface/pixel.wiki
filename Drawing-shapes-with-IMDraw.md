@@ -158,3 +158,31 @@ The only part we don't really understand about the triangle code yet is the [pix
 Pixel does that and implements it's own color format (which you may or might not use, it's up to you): [pixel.RGBA](https://godoc.org/github.com/faiface/pixel#RGBA). It's a alpha-premultiplied RGBA color with `float64` components in range [0, 1] and additional useful methods.
 
 There are two constructors. One is [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB), which creates a fully opaque RGB color. The other one is [pixel.Alpha](https://godoc.org/github.com/faiface/pixel#Alpha) constructor which creates a transparent white color. Creating a transparent RGB color is achieved by creating a opaque RGB color and multiplying it by a transparent white.
+
+## More shapes
+
+Now that we know most of the theory behind `IMDraw`, let's take a look at what it can really do! First of all, let's delete all of the code related to the red-green-blue triangle.
+
+```go
+	// delete all this
+	imd.Color(pixel.RGB(1, 0, 0))
+	imd.Push(pixel.V(200, 100))
+	imd.Color(pixel.RGB(0, 1, 0))
+	imd.Push(pixel.V(800, 100))
+	imd.Color(pixel.RGB(0, 0, 1))
+	imd.Push(pixel.V(500, 700))
+	imd.Polygon(0)
+```
+
+Now, we'll take a quick tour here. Each code fragment shows how to draw a certain type of shape.
+
+Here's how we draw lines. Particularly notice the [EndShape](https://godoc.org/github.com/faiface/pixel/imdraw#EndShape) property.
+
+```go
+	imd.Color(colornames.Blueviolet)
+	imd.EndShape(imdraw.RoundEndShape)
+	imd.Push(pixel.V(100, 100), pixel.V(700, 100))
+	imd.EndShape(imdraw.SharpEndShape)
+	imd.Push(pixel.V(100, 500), pixel.V(700, 500))
+	imd.Line(30)
+```
