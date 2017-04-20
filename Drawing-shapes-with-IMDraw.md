@@ -212,3 +212,99 @@ And a circle arc (ellipse arc is possible too).
 ```
 
 [[images/06_drawing_shapes_with_imdraw_arc.png]]
+
+## Ways to use `IMDraw`
+
+There are two major ways to use `IMDraw`. One resembles the immediate mode, the other one resembles the retained mode.
+
+Let's take a look at the first one. When using `IMDraw` this way, we usually have one global `IMDraw`. We clear it upon every frame, draw our scene, draw the result to the window, and loop. Schematically, it looks something like this.
+
+```go
+imd := imdraw.New(nil)
+
+for !win.Closed() {
+	imd.Clear()
+	// ... draw the scene using imd
+
+	win.Clear(colornames.White)
+	imd.Draw(win)
+	win.Update()
+}
+```
+
+The second one exploits the fact, that `IMDraw` is an object. We can create one, draw a shape to it and retain it for later drawing. Again, it looks something like this.
+
+```go
+// initialization
+circle := imdraw.New(nil)
+circle.Color(colornames.Red)
+circle.Push(0)
+circle.Circle(64, 0)
+
+// ... later in the code
+for !win.Closed() {
+	// ...
+	circle.Draw(win)
+	// ...
+}
+```
+
+As you can see, `IMDraw` is very flexible and you can use it nearly however you want. It gives you the convenience of immediate mode, yet it offers you the performance of the retained mode.
+
+Here's the whole code from this part.
+
+```go
+package main
+
+import (
+	"math"
+
+	"github.com/faiface/pixel"
+	"github.com/faiface/pixel/imdraw"
+	"github.com/faiface/pixel/pixelgl"
+	"golang.org/x/image/colornames"
+)
+
+func run() {
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+		VSync:  true,
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	imd := imdraw.New(nil)
+
+	imd.Color(colornames.Blueviolet)
+	imd.EndShape(imdraw.RoundEndShape)
+	imd.Push(pixel.V(100, 100), pixel.V(700, 100))
+	imd.EndShape(imdraw.SharpEndShape)
+	imd.Push(pixel.V(100, 500), pixel.V(700, 500))
+	imd.Line(30)
+
+	imd.Color(colornames.Limegreen)
+	imd.Push(pixel.V(500, 500))
+	imd.Circle(300, 50)
+	imd.Color(colornames.Navy)
+	imd.Push(pixel.V(200, 500), pixel.V(800, 500))
+	imd.Ellipse(pixel.V(120, 80), 0)
+
+	imd.Color(colornames.Red)
+	imd.EndShape(imdraw.RoundEndShape)
+	imd.Push(pixel.V(500, 350))
+	imd.CircleArc(150, -math.Pi, 0, 30)
+
+	for !win.Closed() {
+		win.Clear(colornames.Aliceblue)
+		imd.Draw(win)
+		win.Update()
+	}
+}
+
+func main() {
+	pixelgl.Run(run)
+}
+```
