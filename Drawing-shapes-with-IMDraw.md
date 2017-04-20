@@ -249,7 +249,7 @@ for !win.Closed() {
 }
 ```
 
-As you can see, `IMDraw` is very flexible and you can use it nearly however you want. It gives you the convenience of immediate mode, yet it offers you the performance of the retained mode.
+As you can see, `IMDraw` is very flexible and you can use it nearly however you want. It gives you the convenience of the immediate mode, yet it allows for the performance of the retained mode.
 
 Here's the whole code from this part.
 
