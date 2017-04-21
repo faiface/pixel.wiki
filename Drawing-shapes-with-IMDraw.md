@@ -2,7 +2,7 @@ So far we've only been drawing sprites. What about circles, triangles, rectangle
 
 ## Theory: immediate versus retained
 
-Generally, there are two main ways of approaching graphics.
+Generally, there are two major ways of approaching graphics.
 
 The, so called, immediate mode just let's you issue drawing commands. Each drawing command specifies the kind of an object you want to draw along with all of it's parameters. At the beginning of each frame, the screen must be cleared and a new scene must be drawn using the drawing commands. For example, the following pseudo-code draws two squares and a moving circle on the screen.
 
@@ -157,7 +157,7 @@ The only part we don't really understand about the triangle code yet is the [pix
 
 Pixel does that and implements it's own color format (which you may or might not use, it's up to you): [pixel.RGBA](https://godoc.org/github.com/faiface/pixel#RGBA). It's an alpha-premultiplied RGBA color with `float64` components in range [0, 1] and additional useful methods (e.g. multiplying two colors).
 
-There are two constructors. One is [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB), which creates a fully opaque RGB color. The other one is [pixel.Alpha](https://godoc.org/github.com/faiface/pixel#Alpha) constructor which creates a transparent white color. Creating a transparent RGB color is achieved by creating a opaque RGB color and multiplying it by a transparent white.
+There are two constructors. One is [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB), which creates a fully opaque RGB color. The other one is [pixel.Alpha](https://godoc.org/github.com/faiface/pixel#Alpha) constructor which creates a transparent white color. Creating a transparent RGBA color is achieved by creating a opaque RGB color and multiplying it by a transparent white.
 
 ## More shapes
 
@@ -174,7 +174,7 @@ Now that we know most of the theory behind `IMDraw`, let's take a look at what i
 	imd.Polygon(0)
 ```
 
-Now, we'll take a quick tour here. Each code fragment shows how to draw a certain type of shape.
+Now, we'll take a quick tour here. Each code fragment shows how to draw a certain type of shapes.
 
 Here's how we draw lines. Particularly notice the [EndShape](https://godoc.org/github.com/faiface/pixel/imdraw#EndShape) property.
 
@@ -249,7 +249,7 @@ for !win.Closed() {
 }
 ```
 
-As you can see, `IMDraw` is very flexible and you can use it nearly however you want. It gives you the convenience of the immediate mode, yet it allows for the performance of the retained mode.
+As you can see, `IMDraw` is very flexible and usable in many ways. It gives you the convenience of the immediate mode, yet it allows for the performance of the retained mode.
 
 Here's the whole code from this part.
 
