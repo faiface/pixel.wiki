@@ -4,7 +4,7 @@ So far we've only been drawing sprites. What about circles, triangles, rectangle
 
 Generally, there are two main ways of approaching graphics.
 
-The, so called, immediate mode let's just let's you issue drawing commands. Each drawing command specifies a kind of object you want to draw along with all of it's parameters. At the beginning of each frame, the screen must be cleared and a new scene must be drawn using the drawing commands. For example, the following pseudo-code draws two squares and a moving circle on the screen.
+The, so called, immediate mode just let's you issue drawing commands. Each drawing command specifies the kind of an object you want to draw along with all of it's parameters. At the beginning of each frame, the screen must be cleared and a new scene must be drawn using the drawing commands. For example, the following pseudo-code draws two squares and a moving circle on the screen.
 
 ```
 circle_x = 0
@@ -21,11 +21,11 @@ while true do
 end
 ```
 
-The other approach, so called retained mode is different. Instead of issuing drawing commands, retained mode let's you create objects that are retained and stay on the screen unless destroyed. The drawing itself is managed by the library. Here's the same program written in the retained mode style.
+The other approach, so called retained mode is different. Instead of issuing drawing commands, retained mode let's you create objects that are retained and stay on the screen until destroyed. The drawing itself is managed by the library. Here's the same program written in the retained mode style.
 
 ```
 create_rectangle(10, 10, 50, 50, red)
-create_rectangle(50, 50, 100, 100, red)
+create_rectangle(50, 50, 100, 100, green)
 circle = create_circle(0, 100, 40, blue)
 
 func update() begin
@@ -36,9 +36,9 @@ on_update(update)
 run_program()
 ```
 
-As you can see, we're not in control of the drawing, not even in the control of the main loop. Retained mode is usually event driven. That's why we needed to create an `update` function to move the circle on the screen.
+As you can see, we're not in control of the drawing, not even in control of the main loop. Retained mode is usually event driven. That's why we needed to create the `update` function to move the circle across the screen.
 
-The benefit of the immediate mode is the full control and flexibility. Want to hide an objects? Simply don't draw it. Want to draw one object multiple times? No problem. The drawback is performance since the whole scene has to be submitted to the graphics library each frame.
+The benefit of the immediate mode is full control and flexibility. Want to hide an objects? Simply don't draw it. Want to draw one object multiple times? No problem. The drawback is performance since the whole scene has to be submitted to the graphics library each frame.
 
 The benefit of the retained mode is the performance and easier optimizations on the library side. The drawback is that it's harder to use and less flexible.
 
@@ -48,7 +48,7 @@ With primitive graphics, Pixel takes one more step towards the immediate mode. H
 
 ## IMDraw
 
-There's a package in the Pixel library for drawing primitive graphics called [imdraw](https://godoc.org/github.com/faiface/pixel/imdraw). As the name suggests, it's got something to do with the immediate mode. Let's just get straight to the code. Let's start with the typical Pixel boilerplate.
+There's a package in the Pixel library for drawing primitive graphics called [imdraw](https://godoc.org/github.com/faiface/pixel/imdraw). As the name suggests, it's got something to do with the immediate mode. Let's just get straight to the code! Let's start with the typical Pixel boilerplate.
 
 ```go
 package main
@@ -92,7 +92,7 @@ import (
 )
 ```
 
-The `imdraw` package exports a type called [IMDraw](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw). The `IMDraw` object is funny, because it's a retained object that contained methods similar to the immediate mode drawing functions. As we'll see later, this lets us use it in both immediate and retained styles.
+The `imdraw` package exports a type called [IMDraw](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw). The `IMDraw` object is funny, because it's a retained object that contained methods similar to the immediate mode drawing functions. As we'll see later, this lets us use it in both immediate and retained style.
 
 Thus, let's create an `IMDraw` object.
 
@@ -107,7 +107,7 @@ Thus, let's create an `IMDraw` object.
 
 The [imdraw.New](https://godoc.org/github.com/faiface/pixel/imdraw#New) constructor takes one argument, an optional picture. The picture can be used to draw pictured (or textured, whichever you prefer) polygons. Since we'll only be drawing primitive shapes in this part, we just pass `nil` as the picture.
 
-First, we'll draw the typical OpenGL "hello, world" program. The red-green-blue triangle. It's quite simple with `IMDraw`. Here we draw the triangle to the `imd` object.
+First, we'll draw the typical OpenGL "hello, world" program: the red-green-blue triangle. It's quite simple with `IMDraw`. Here we draw the triangle to the `imd` object.
 
 ```go
 	imd := imdraw.New(nil)
@@ -139,11 +139,11 @@ Ok, it works but we don't really know what's going on.
 
 ## Properties, points, shapes
 
-`IMDraw` is basically a pretty convenient state machine. There are three kinds of methods in `IMDraw`.
+`IMDraw` is basically a pretty convenient state machine. There are three kinds of methods in it.
 
 Methods such as [imd.Color](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Color), [imd.EndShape](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.EndShape) or [imd.Precision](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.EndShape) **set properties**.
 
-The second kind is the [imd.Push](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Push), which takes variable argument: vectors representing the positions of points. This method **pushes points** to the `IMDraw`. The points take all of the currently set properties together with themselves (remembers them). Changing the properties later does not affect any previously pushed points.
+The second kind is the [imd.Push](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Push) method, which takes variable number of arguments: vectors representing the positions of points. This method **pushes points** to the `IMDraw`. The points take all of the currently set properties with themselves (remembers them). Changing the properties later does not affect any previously pushed points.
 
 The last kind of methods is shape finalizers. These methods include [imd.Line](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Line), [imd.Polygon](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Polygon), [imd.Rectangle](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Rectangle) or [imd.Circle](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Circle). Each of these methods collects all of the pushed points and **draws a shape** according to them. For example, the `imd.Line` method draws a line between the pushed points and `imd.Circle` draws a circle around each of the pushed points. These methods take additional arguments further describing the specific shape.
 
