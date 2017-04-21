@@ -155,7 +155,7 @@ So, looking back at the triangle code, it's quite easy. We set a color and push 
 
 The only part we don't really understand about the triangle code yet is the [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB) function. As you probably already know, the standard ["image/color"](https://godoc.org/image/color) package defines the [color.Color](https://godoc.org/image/color#Color) interface. It's possible to create our own color formats just by implementing this interface.
 
-Pixel does that and implements it's own color format (which you may or might not use, it's up to you): [pixel.RGBA](https://godoc.org/github.com/faiface/pixel#RGBA). It's a alpha-premultiplied RGBA color with `float64` components in range [0, 1] and additional useful methods.
+Pixel does that and implements it's own color format (which you may or might not use, it's up to you): [pixel.RGBA](https://godoc.org/github.com/faiface/pixel#RGBA). It's an alpha-premultiplied RGBA color with `float64` components in range [0, 1] and additional useful methods (e.g. multiplying two colors).
 
 There are two constructors. One is [pixel.RGB](https://godoc.org/github.com/faiface/pixel#RGB), which creates a fully opaque RGB color. The other one is [pixel.Alpha](https://godoc.org/github.com/faiface/pixel#Alpha) constructor which creates a transparent white color. Creating a transparent RGB color is achieved by creating a opaque RGB color and multiplying it by a transparent white.
 
