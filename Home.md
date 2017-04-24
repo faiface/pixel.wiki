@@ -1,5 +1,9 @@
 # Pixel Wiki
 
-Pixel is a new, innovative, hand-crafted game library for Go. This Wiki contains a set of guides that help you get started making games with Pixel, as well as dive into it's innards and hack it.
+Pixel is a new, fast, innovative 2D game library in Go.
 
-The guides are split into a few sections, each covering a different aspect of Pixel.
+This Wiki contains a set of tutorials, each covering a different aspect of Pixel.
+
+Apart from just describing the features and concepts in Pixel, each tutorial tries to bring something more. They teach about some of the most useful game development patterns and techniques as well as giving some useful tricks.
+
+If you are a seasoned game developer, just skim through the tutorials to grasp the main concepts of Pixel. Then focus on the [API documentation](https://godoc.org/github.com/faiface/pixel).
