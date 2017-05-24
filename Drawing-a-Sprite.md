@@ -133,13 +133,15 @@ Now that we've loaded a picture, we're ready to create a sprite.
 
 Let's break down this line. We're using the function [pixel.NewSprite](https://godoc.org/github.com/faiface/pixel#NewSprite), which we've never seen before. This function, as we can tell, creates a new sprite from a picture. The first argument to this function is the picture itself. No wonders here. What's the second argument? The second argument is a rectangular portion of the picture that we want our sprite to draw. Since we want to draw the whole picture, we just use `pic.Bounds()`.
 
-Now we're ready to draw the sprite to the window. Drawing a sprite to the window is as simple as calling `sprite.Draw(win)`.
+Now we're ready to draw the sprite to the window. Drawing a sprite is accomplished with a `sprite.Draw` method, which takes two arguments: target and matrix.
+
+Target is obvious, it's where we want our sprite to be drawn. In our case, it's the window. The matrix allows for moving, rotating, scaling and more. We'll learn more about it later. For now, just know that `pixel.IM` means "no spacial transformations".
 
 ```go
 	sprite := pixel.NewSprite(pic, pic.Bounds())
 
 	win.Clear(colornames.Skyblue)
-	sprite.Draw(win)
+	sprite.Draw(win, pixel.IM)
 
 	for !win.Closed() {
 		win.Update()
@@ -154,26 +156,16 @@ Wonderful! Let's run the code now. If you didn't make any mistakes and you have 
 
 That's not very good. Our sprite's got drawn to the lower-left corner of the window and we can't event see all of it. Why is that?
 
-We didn't tell the sprite where on the screen we want it to be drawn. By default, sprites draw to the position (0, 0), which in our case, is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchored by their center, that's why we're able to see the upper-right quadrant of the sprite. The center of the sprite is located exactly at the position (0, 0).
+Since we only passed `pixel.IM` as the matrix argument, we didn't apply any transformations. Because of that, the sprite got drawn to the default position (0, 0), which in our case is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchored by their center, that's why we're able to see the upper-right quadrant of the sprite.
 
-To move a sprite to a different position, we need to change it's _matrix_. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way Pixel handles transformations, such as movement, rotations and scaling. We'll learn a lot more about it in the next part.
-
-To change the matrix of a sprite, we'll use the [sprite.SetMatrix](https://godoc.org/github.com/faiface/pixel#Sprite.SetMatrix) method.
+To move a sprite to a different position, we need to pass a different matrix. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way Pixel handles transformations, such as movement, rotations and scaling. We'll learn a lot more about it in the next part.
 
 ```go
 	sprite := pixel.NewSprite(pic, pic.Bounds())
 
 	win.Clear(colornames.Skyblue)
 
-	sprite.SetMatrix(pixel.IM)
-	sprite.Draw(win)
-```
-
-What's [pixel.IM](https://godoc.org/github.com/faiface/pixel#pkg-variables)? The letters IM stand for identity matrix. This is a matrix that doesn't change anything. So, adding this line of code makes no difference. However, `Matrix` has a handful of useful methods for adding transformations to it. Let's change that line.
-
-```go
-	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
-	sprite.Draw(win)
+	sprite.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 ```
 
 Calling [pixel.IM.Moved](https://godoc.org/github.com/faiface/pixel#Matrix.Moved) adds a movement to the matrix. As you can tell, we moved the sprite to the center of the window's bounds, which is the center of the window. Let's run the code now!
@@ -239,8 +231,7 @@ func run() {
 
 	win.Clear(colornames.Greenyellow)
 
-	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
-	sprite.Draw(win)
+	sprite.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 
 	for !win.Closed() {
 		win.Update()
