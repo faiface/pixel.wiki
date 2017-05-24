@@ -14,7 +14,7 @@ Each one of these primitives is implemented to be very flexible, as well as easy
 
 ## Vector
 
-Pixel being a 2D game library, vector in Pixel is a 2D vector with two coordinates: X and Y. It's defined as a simple struct. It used to be defined as a `complex128` for easy addition and subtraction, but that made all other operations more complicated, so it was dropped and replaced with this struct.
+Pixel being a 2D game library, vector in Pixel is a 2D vector with two coordinates: X and Y. It's defined as a simple struct. It used to be defined as `complex128` for easy addition and subtraction, but that made all other operations more complicated, so it was dropped and replaced with this struct.
 
 ```go
 type Vec struct {
