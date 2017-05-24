@@ -152,8 +152,7 @@ func run() {
 
 	win.Clear(colornames.Greenyellow)
 
-	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
-	sprite.Draw(win)
+	sprite.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 
 	for !win.Closed() {
 		win.Update()
@@ -168,7 +167,7 @@ func main() {
 Now, let's take a deep look at this line.
 
 ```go
-	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
+	sprite.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 ```
 
 We already know what it does, but let's break it down once again.
@@ -198,7 +197,7 @@ Now, let's take a look at another useful matrix method, [Rotated](https://godoc.
 First, let's split our matrix line into a few lines for clarity. Change this
 
 ```go
-	sprite.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
+	sprite.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 ```
 
 to this
@@ -206,7 +205,7 @@ to this
 ```go
 	mat := pixel.IM
 	mat = mat.Moved(win.Bounds().Center())
-	sprite.SetMatrix(mat)
+	sprite.Draw(win, mat)
 ```
 
 Now, let's go ahead and add a rotation.
@@ -215,8 +214,7 @@ Now, let's go ahead and add a rotation.
 	mat := pixel.IM
 	mat = mat.Moved(win.Bounds().Center())
 	mat = mat.Rotated(win.Bounds().Center(), math.Pi/4)
-	sprite.SetMatrix(mat)
-	sprite.Draw(win)
+	sprite.Draw(win, mat)
 ```
 
 So, we first moved the sprite to the center of the window, then we rotated it around the center of the window by 45 degrees. Run the code and see for yourself!
@@ -249,8 +247,7 @@ Let's add some crazy scaling!
 	mat = mat.Moved(win.Bounds().Center())
 	mat = mat.Rotated(win.Bounds().Center(), math.Pi/4)
 	mat = mat.ScaledXY(win.Bounds().Center(), pixel.V(0.5, 2))
-	sprite.SetMatrix(mat)
-	sprite.Draw(win)
+	sprite.Draw(win, mat)
 ```
 
 [[images/03_moving_scaling_and_rotating_with_matrix_scaled_xy.png]]
@@ -262,8 +259,7 @@ Well, that looks weird. Let's swap the rotation and scaling.
 	mat = mat.Moved(win.Bounds().Center())
 	mat = mat.ScaledXY(win.Bounds().Center(), pixel.V(0.5, 2))
 	mat = mat.Rotated(win.Bounds().Center(), math.Pi/4)
-	sprite.SetMatrix(mat)
-	sprite.Draw(win)
+	sprite.Draw(win, mat)
 ```
 
 [[images/03_moving_scaling_and_rotating_with_matrix_scale_then_rotate.png]]
@@ -274,25 +270,12 @@ In fact, if we didn't call `Moved` before anything else, we could simplify our c
 
 ```go
 	mat := pixel.IM
-	mat = mat.ScaledXY(pixel.V(0, 0), pixel.V(0.5, 2))
-	mat = mat.Rotated(pixel.V(0, 0), math.Pi/4)
+	mat = mat.ScaledXY(pixel.ZV, pixel.V(0.5, 2))
+	mat = mat.Rotated(pixel.ZV, math.Pi/4)
 	mat = mat.Moved(win.Bounds().Center())
 	sprite.SetMatrix(mat)
 	sprite.Draw(win)
 ```
-
-We can simplify this code even further. Remember that the (0, 0) vector can be represented as a simple `0`?
-
-```go
-	mat := pixel.IM
-	mat = mat.ScaledXY(0, pixel.V(0.5, 2))
-	mat = mat.Rotated(0, math.Pi/4)
-	mat = mat.Moved(win.Bounds().Center())
-	sprite.SetMatrix(mat)
-	sprite.Draw(win)
-```
-
-Nice, isn't it? Representing the (0, 0) vector this way is both nice and idiomatic.
 
 ## Dynamic
 
@@ -313,11 +296,10 @@ Up until now, we've done all of our drawing before the main loop. If we want to 
 
 	for !win.Closed() {
 		mat := pixel.IM
-		mat = mat.ScaledXY(0, pixel.V(0.5, 2))
-		mat = mat.Rotated(0, math.Pi/4)
+		mat = mat.ScaledXY(pixel.ZV, pixel.V(0.5, 2))
+		mat = mat.Rotated(pixel.ZV, math.Pi/4)
 		mat = mat.Moved(win.Bounds().Center())
-		sprite.SetMatrix(mat)
-		sprite.Draw(win)
+		sprite.Draw(win, mat)
 
 		win.Update()
 	}
@@ -332,10 +314,9 @@ Also, let's remove that scaling, we won't need it this time.
 
 	for !win.Closed() {
 		mat := pixel.IM
-		mat = mat.Rotated(0, math.Pi/4)
+		mat = mat.Rotated(pixel.ZV, math.Pi/4)
 		mat = mat.Moved(win.Bounds().Center())
-		sprite.SetMatrix(mat)
-		sprite.Draw(win)
+		sprite.Draw(win, mat)
 
 		win.Update()
 	}
@@ -350,10 +331,9 @@ Now, we're going to make our gopher rotate round the clock. To accomplish that, 
 		angle += 0.05
 
 		mat := pixel.IM
-		mat = mat.Rotated(0, angle)
+		mat = mat.Rotated(pixel.ZV, angle)
 		mat = mat.Moved(win.Bounds().Center())
-		sprite.SetMatrix(mat)
-		sprite.Draw(win)
+		sprite.Draw(win, mat)
 
 		win.Update()
 	}
@@ -376,10 +356,9 @@ Oh, that's surprisingly beautiful! Not what we wanted though. The problem is, th
 		win.Clear(colornames.Firebrick)
 
 		mat := pixel.IM
-		mat = mat.Rotated(0, angle)
+		mat = mat.Rotated(pixel.ZV, angle)
 		mat = mat.Moved(win.Bounds().Center())
-		sprite.SetMatrix(mat)
-		sprite.Draw(win)
+		sprite.Draw(win, mat)
 
 		win.Update()
 	}
@@ -481,10 +460,9 @@ func run() {
 		win.Clear(colornames.Firebrick)
 
 		mat := pixel.IM
-		mat = mat.Rotated(0, angle)
+		mat = mat.Rotated(pixel.ZV, angle)
 		mat = mat.Moved(win.Bounds().Center())
-		sprite.SetMatrix(mat)
-		sprite.Draw(win)
+		sprite.Draw(win, mat)
 
 		win.Update()
 	}
