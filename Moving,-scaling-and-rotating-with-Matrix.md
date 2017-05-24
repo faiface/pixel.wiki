@@ -273,8 +273,7 @@ In fact, if we didn't call `Moved` before anything else, we could simplify our c
 	mat = mat.ScaledXY(pixel.ZV, pixel.V(0.5, 2))
 	mat = mat.Rotated(pixel.ZV, math.Pi/4)
 	mat = mat.Moved(win.Bounds().Center())
-	sprite.SetMatrix(mat)
-	sprite.Draw(win)
+	sprite.Draw(win, mat)
 ```
 
 ## Dynamic
