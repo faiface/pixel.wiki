@@ -90,12 +90,11 @@ Here, we create a sprite that draws the lower-left tree from the spritesheet and
 	}
 
 	tree := pixel.NewSprite(spritesheet, pixel.R(0, 0, 32, 32))
-	tree.SetMatrix(pixel.IM.Moved(win.Bounds().Center()))
 
 	for !win.Closed() {
 		win.Clear(colornames.Whitesmoke)
 
-		tree.Draw(win)
+		tree.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 
 		win.Update()
 	}
@@ -108,8 +107,7 @@ Let's run the code!
 Oh sure, the tree it very tiny because we didn't scale it up. Let's fix that right away!
 
 ```go
-	tree := pixel.NewSprite(spritesheet, pixel.R(0, 0, 32, 32))
-	tree.SetMatrix(pixel.IM.Scaled(0, 16).Moved(win.Bounds().Center()))
+		tree.Draw(win, pixel.IM.Scaled(pixel.ZV, 16).Moved(win.Bounds().Center()))
 ```
 
 [[images/04_pressing_keys_and_clicking_mouse_blurry.png]]
