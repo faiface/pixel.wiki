@@ -171,22 +171,25 @@ There's also one more important method, [win.MousePosition](https://godoc.org/gi
 With this knowledge, we can progress and type some code. First of all, let's delete all the lines dealing with the sprite we used to test whether our spritesheet works.
 
 ```go
-	tree := pixel.NewSprite(spritesheet, treesFrames[6])                // delete
-	tree.SetMatrix(pixel.IM.Scaled(0, 16).Moved(win.Bounds().Center())) // delete
+	tree := pixel.NewSprite(spritesheet, treesFrames[6]) // delete
 
 	for !win.Closed() {
 		win.Clear(colornames.Whitesmoke)
 
-		tree.Draw(win)                                              // delete
+		// delete
+		tree.Draw(win, pixel.IM.Scaled(pixel.ZV, 16).Moved(win.Bounds().Center()))
 
 		win.Update()
 	}
 ```
 
-Now, since we'll be planting many trees, we need to store them somewhere. Let's add an initially empty slice of tree sprites.
+Now, since we'll be planting many trees, we need to store them somewhere. Let's add an initially empty slice of tree sprites. Since each tree will be placed somewhere else on the screen, we also need to store their matrices. Let's add those too!
 
 ```go
-	var trees []*pixel.Sprite
+	var (
+		trees    []*pixel.Sprite
+		matrices []pixel.Matrix
+	)
 
 	for !win.Closed() {
 		win.Clear(colornames.Whitesmoke)
@@ -201,22 +204,22 @@ Finally, we add the code to actually plant them!
 	for !win.Closed() {
 		if win.JustPressed(pixelgl.MouseButtonLeft) {
 			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
-			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(win.MousePosition()))
 			trees = append(trees, tree)
+			matrices = append(matrices, pixel.IM.Scaled(0, 4).Moved(win.MousePosition()))
 		}
 ```
 
 Here we use the `win.JustPressed` method, which takes one argument: the button we want to check. It returns true if the button was just pressed down. Here's the [list of all available buttons](https://godoc.org/github.com/faiface/pixel/pixelgl#pkg-constants).
 
-If the mouse actually got pressed, we create a new sprite with a random tree image from the spritesheet, scale it up four times, set it's position to the current position of the mouse, and add it to the slice of all trees.
+If the mouse actually got pressed, we create a new sprite with a random tree image from the spritesheet and add it to the slice of all trees. Then we create a matrix to scale it up four times, set it's position to the current position of the mouse, and add this matrix to the slice of matrices.
 
 One more thing, we need to draw the trees to the window.
 
 ```go
 		win.Clear(colornames.Whitesmoke)
 
-		for _, tree := range trees {
-			tree.Draw(win)
+		for i, tree := range trees {
+			tree.Draw(win, matrices[i])
 		}
 
 		win.Update()
