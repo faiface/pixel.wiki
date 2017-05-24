@@ -205,7 +205,7 @@ Finally, we add the code to actually plant them!
 		if win.JustPressed(pixelgl.MouseButtonLeft) {
 			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
 			trees = append(trees, tree)
-			matrices = append(matrices, pixel.IM.Scaled(0, 4).Moved(win.MousePosition()))
+			matrices = append(matrices, pixel.IM.Scaled(pixel.ZV, 4).Moved(win.MousePosition()))
 		}
 ```
 
@@ -259,8 +259,9 @@ Now, we're ready to add the camera to look around our forest. For that, we'll cr
 
 ```go
 	var (
-		camPos = pixel.V(0, 0)
-		trees  []*pixel.Sprite
+		camPos   = pixel.ZV
+		trees    []*pixel.Sprite
+		matrices []pixel.Matrix
 	)
 
 	for !win.Closed() {
@@ -268,13 +269,13 @@ Now, we're ready to add the camera to look around our forest. For that, we'll cr
 
 The position of the camera determines the position in the game space that should be located at the center of the screen.
 
-Now we need to somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Canvas.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
+Now we need to somehow move all the trees so that they're located at the right position on the screen. However, changing their matrices would be wrong. Those should only determine their position in the game space. It would also be very ineffective. There's another way, [win.SetMatrix](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.SetMatrix) method. Using this method, we can set a matrix for the whole window. Each drawn sprite will be put through this matrix. All we need to do in order to implement the camera is to set the right matrix for the window.
 
 Let's add the camera matrix!
 
 ```go
 	for !win.Closed() {
-		cam := pixel.IM.Moved(win.Bounds().Center() - camPos)
+		cam := pixel.IM.Moved(win.Bounds().Center().Sub(camPos))
 		win.SetMatrix(cam)
 
 		if win.JustPressed(pixelgl.MouseButtonLeft) {
@@ -294,9 +295,9 @@ Our camera matrix transforms positions from the game space into the screen space
 ```go
 		if win.JustPressed(pixelgl.MouseButtonLeft) {
 			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
-			mouse := cam.Unproject(win.MousePosition())
-			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(mouse))
 			trees = append(trees, tree)
+			mouse := cam.Unproject(win.MousePosition())
+			matrices = append(matrices, pixel.IM.Scaled(pixel.ZV, 4).Moved(mouse))
 		}
 ```
 
@@ -312,9 +313,10 @@ First we create a new variable, the speed of the camera in pixels per second.
 
 ```go
 	var (
-		camPos   = pixel.V(0, 0)
+		camPos   = pixel.ZV
 		camSpeed = 500.0
 		trees    []*pixel.Sprite
+		matrices []pixel.Matrix
 	)
 ```
 
@@ -326,7 +328,7 @@ Second, we add the code to measure the delta time.
 		dt := time.Since(last).Seconds()
 		last = time.Now()
 
-		cam := pixel.IM.Moved(win.Bounds().Center() - camPos)
+		cam := pixel.IM.Moved(win.Bounds().Center().Sub(camPos))
 		win.SetMatrix(cam)
 ```
 
@@ -334,22 +336,20 @@ Finally, we add the camera control code. We ask individually for each arrow key 
 
 ```go
 		if win.Pressed(pixelgl.KeyLeft) {
-			camPos -= pixel.X(camSpeed * dt)
+			camPos.X -= camSpeed * dt
 		}
 		if win.Pressed(pixelgl.KeyRight) {
-			camPos += pixel.X(camSpeed * dt)
+			camPos.X += camSpeed * dt
 		}
 		if win.Pressed(pixelgl.KeyDown) {
-			camPos -= pixel.Y(camSpeed * dt)
+			camPos.Y -= camSpeed * dt
 		}
 		if win.Pressed(pixelgl.KeyUp) {
-			camPos += pixel.Y(camSpeed * dt)
+			camPos.Y += camSpeed * dt
 		}
 
 		win.Clear(colornames.Forestgreen)
 ```
-
-Remember what [pixel.X](https://godoc.org/github.com/faiface/pixel#X) and [pixel.Y](https://godoc.org/github.com/faiface/pixel#Y) did? Function `pixel.X` constructs a vector with the given X coordinate and zero Y coordinate. Function `pixel.Y` does the same for the Y coordinate. This way, we can nicely adjust the camera position in each axis individually.
 
 Run the code, plant some trees and try pressing the arrow keys. If you didn't mess anything up, the camera should be moving around. Yay!
 
