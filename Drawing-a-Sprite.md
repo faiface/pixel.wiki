@@ -158,7 +158,7 @@ That's not very good. Our sprite's got drawn to the lower-left corner of the win
 
 Since we only passed `pixel.IM` as the matrix argument, we didn't apply any transformations. Because of that, the sprite got drawn to the default position (0, 0), which in our case is the lower-left corner of the window (the y-axis increases upwards). Also, sprites are anchored by their center, that's why we're able to see the upper-right quadrant of the sprite.
 
-To move the sprite to a different position, we need to pass a different matrix. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way Pixel handles transformations, such as movement, rotations and scaling. We'll learn a lot more about it in the next part.
+To move the sprite to a different position, we need to pass a different matrix. No scary stuff here, [Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) is the way Pixel handles transformations, such as movement, rotations and scaling in a very convenient way. We'll learn a lot more about it in the next part.
 
 ```go
 	sprite := pixel.NewSprite(pic, pic.Bounds())
