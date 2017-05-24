@@ -133,8 +133,8 @@ Much better! We'd like to be able to draw all types of trees, not just this one.
 	}
 
 	var treesFrames []pixel.Rect
-	for x := spritesheet.Bounds().Min.X(); x < spritesheet.Bounds().Max.X(); x += 32 {
-		for y := spritesheet.Bounds().Min.Y(); y < spritesheet.Bounds().Max.Y(); y += 32 {
+	for x := spritesheet.Bounds().Min.X; x < spritesheet.Bounds().Max.X; x += 32 {
+		for y := spritesheet.Bounds().Min.Y; y < spritesheet.Bounds().Max.Y; y += 32 {
 			treesFrames = append(treesFrames, pixel.R(x, y, x+32, y+32))
 		}
 	}
