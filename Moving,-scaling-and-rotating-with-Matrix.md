@@ -31,7 +31,7 @@ w := u.Add(v)
 fmt.Println(w.X) // 12.7
 ```
 
-First two lines construct two 2D vectors with X and Y coordinates (2.7, 5) and (10, 3.14) respectively. The third line adds the two vectors, returning the result. It does not modify either of the vectors. Subtraction is similar.
+First two lines construct two vectors with X and Y coordinates (2.7, 5) and (10, 3.14) respectively. The third line adds the two vectors, returning the result. It does not modify either of the vectors. Subtraction is similar.
 
 ```go
 fmt.Println(w.Sub(v)) // prints Vec(2.7, 5)
