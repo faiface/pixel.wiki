@@ -172,8 +172,8 @@ At about 500 trees, the FPS drops below 30 on my computer, which is not too bad,
 Why is that? Well, PixelGL uses OpenGL to render the trees. In OpenGL, the performance often depends mostly on the number of "draw calls". What does that mean? Every draw operation to the window counts as a draw call. Thus, this cycle
 
 ```go
-		for _, tree := range trees {
-			tree.Draw(win)
+		for i, tree := range trees {
+			tree.Draw(win, matrices[i])
 		}
 ```
 
@@ -204,8 +204,8 @@ Now, we need to draw our sprites to the batch. It's actually really simple.
 
 ```go
 		batch.Clear()
-		for _, tree := range trees {
-			tree.Draw(batch)
+		for i, tree := range trees {
+			tree.Draw(batch, matrices[i])
 		}
 		batch.Draw(win)
 ```
@@ -240,11 +240,12 @@ First, let's get rid of the `trees` slice, we won't need it any more.
 
 ```go
 	var (
-		camPos       = pixel.V(0, 0)
+		camPos       = pixel.ZV
 		camSpeed     = 500.0
 		camZoom      = 1.0
 		camZoomSpeed = 1.2
 		trees        []*pixel.Sprite // delete this
+		matrices     []pixel.Matrix  // and this
 	)
 ```
 
@@ -254,8 +255,7 @@ Now, instead of appending to the `trees` slice, we just draw to the batch.
 		if win.Pressed(pixelgl.MouseButtonLeft) {
 			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
 			mouse := cam.Unproject(win.MousePosition())
-			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(mouse))
-			tree.Draw(batch)
+			tree.Draw(batch, pixel.IM.Scaled(pixel.ZV, 4).Moved(mouse))
 		}
 ```
 
@@ -320,14 +320,14 @@ func run() {
 	batch := pixel.NewBatch(&pixel.TrianglesData{}, spritesheet)
 
 	var treesFrames []pixel.Rect
-	for x := spritesheet.Bounds().Min.X(); x < spritesheet.Bounds().Max.X(); x += 32 {
-		for y := spritesheet.Bounds().Min.Y(); y < spritesheet.Bounds().Max.Y(); y += 32 {
+	for x := spritesheet.Bounds().Min.X; x < spritesheet.Bounds().Max.X; x += 32 {
+		for y := spritesheet.Bounds().Min.Y; y < spritesheet.Bounds().Max.Y; y += 32 {
 			treesFrames = append(treesFrames, pixel.R(x, y, x+32, y+32))
 		}
 	}
 
 	var (
-		camPos       = pixel.V(0, 0)
+		camPos       = pixel.ZV
 		camSpeed     = 500.0
 		camZoom      = 1.0
 		camZoomSpeed = 1.2
@@ -343,28 +343,27 @@ func run() {
 		dt := time.Since(last).Seconds()
 		last = time.Now()
 
-		cam := pixel.IM.Scaled(camPos, camZoom).Moved(win.Bounds().Center() - camPos)
+		cam := pixel.IM.Scaled(camPos, camZoom).Moved(win.Bounds().Center().Sub(camPos))
 		win.SetMatrix(cam)
 
 		if win.Pressed(pixelgl.MouseButtonLeft) {
 			tree := pixel.NewSprite(spritesheet, treesFrames[rand.Intn(len(treesFrames))])
 			mouse := cam.Unproject(win.MousePosition())
-			tree.SetMatrix(pixel.IM.Scaled(0, 4).Moved(mouse))
-			tree.Draw(batch)
+			tree.Draw(batch, pixel.IM.Scaled(pixel.ZV, 4).Moved(mouse))
 		}
 		if win.Pressed(pixelgl.KeyLeft) {
-			camPos -= pixel.X(camSpeed * dt)
+			camPos.X -= camSpeed * dt
 		}
 		if win.Pressed(pixelgl.KeyRight) {
-			camPos += pixel.X(camSpeed * dt)
+			camPos.X += camSpeed * dt
 		}
 		if win.Pressed(pixelgl.KeyDown) {
-			camPos -= pixel.Y(camSpeed * dt)
+			camPos.Y -= camSpeed * dt
 		}
 		if win.Pressed(pixelgl.KeyUp) {
-			camPos += pixel.Y(camSpeed * dt)
+			camPos.Y += camSpeed * dt
 		}
-		camZoom *= math.Pow(camZoomSpeed, win.MouseScroll().Y())
+		camZoom *= math.Pow(camZoomSpeed, win.MouseScroll().Y)
 
 		win.Clear(colornames.Forestgreen)
 		batch.Draw(win)
