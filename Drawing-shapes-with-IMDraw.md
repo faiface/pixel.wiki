@@ -112,11 +112,11 @@ First, we'll draw the typical OpenGL "hello, world" program: the red-green-blue 
 ```go
 	imd := imdraw.New(nil)
 
-	imd.Color(pixel.RGB(1, 0, 0))
+	imd.Color = pixel.RGB(1, 0, 0)
 	imd.Push(pixel.V(200, 100))
-	imd.Color(pixel.RGB(0, 1, 0))
+	imd.Color = pixel.RGB(0, 1, 0)
 	imd.Push(pixel.V(800, 100))
-	imd.Color(pixel.RGB(0, 0, 1))
+	imd.Color = pixel.RGB(0, 0, 1)
 	imd.Push(pixel.V(500, 700))
 	imd.Polygon(0)
 ```
