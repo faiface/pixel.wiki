@@ -139,9 +139,9 @@ Ok, it works but we don't really know what's going on.
 
 ## Properties, points, shapes
 
-`IMDraw` is basically a pretty convenient state machine. There are three kinds of methods in it.
+`IMDraw` is basically a pretty convenient state machine. There are three kinds things we can do with it.
 
-Methods such as [imd.Color](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Color), [imd.EndShape](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.EndShape) or [imd.Precision](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.EndShape) **set properties**.
+Fields such as `imd.Color`, `imd.EndShape` or `imd.Precision` are **properties**. They are easily settable using `=` assignment. All of these properties affect points before they are pushed.
 
 The second kind is the [imd.Push](https://godoc.org/github.com/faiface/pixel/imdraw#IMDraw.Push) method, which takes variable number of arguments: vectors representing the positions of points. This method **pushes points** to the `IMDraw`. The points take all of the currently set properties with themselves (remembers them). Changing the properties later does not affect any previously pushed points.
 
@@ -165,11 +165,11 @@ Now that we know most of the theory behind `IMDraw`, let's take a look at what i
 
 ```go
 	// delete all this
-	imd.Color(pixel.RGB(1, 0, 0))
+	imd.Color = pixel.RGB(1, 0, 0)
 	imd.Push(pixel.V(200, 100))
-	imd.Color(pixel.RGB(0, 1, 0))
+	imd.Color = pixel.RGB(0, 1, 0)
 	imd.Push(pixel.V(800, 100))
-	imd.Color(pixel.RGB(0, 0, 1))
+	imd.Color = pixel.RGB(0, 0, 1)
 	imd.Push(pixel.V(500, 700))
 	imd.Polygon(0)
 ```
@@ -179,10 +179,10 @@ Now, we'll take a quick tour here. Each code fragment shows how to draw a certai
 Here's how we draw lines. Particularly notice the [EndShape](https://godoc.org/github.com/faiface/pixel/imdraw#EndShape) property.
 
 ```go
-	imd.Color(colornames.Blueviolet)
-	imd.EndShape(imdraw.RoundEndShape)
+	imd.Color = colornames.Blueviolet
+	imd.EndShape = imdraw.RoundEndShape
 	imd.Push(pixel.V(100, 100), pixel.V(700, 100))
-	imd.EndShape(imdraw.SharpEndShape)
+	imd.EndShape = imdraw.SharpEndShape
 	imd.Push(pixel.V(100, 500), pixel.V(700, 500))
 	imd.Line(30)
 ```
@@ -192,10 +192,10 @@ Here's how we draw lines. Particularly notice the [EndShape](https://godoc.org/g
 Another shape is circles and ellipses.
 
 ```go
-	imd.Color(colornames.Limegreen)
+	imd.Color = colornames.Limegreen
 	imd.Push(pixel.V(500, 500))
 	imd.Circle(300, 50)
-	imd.Color(colornames.Navy)
+	imd.Color = colornames.Navy
 	imd.Push(pixel.V(200, 500), pixel.V(800, 500))
 	imd.Ellipse(pixel.V(120, 80), 0)
 ```
@@ -205,8 +205,8 @@ Another shape is circles and ellipses.
 And a circle arc (ellipse arc is possible too).
 
 ```go
-	imd.Color(colornames.Red)
-	imd.EndShape(imdraw.RoundEndShape)
+	imd.Color = colornames.Red
+	imd.EndShape = imdraw.RoundEndShape
 	imd.Push(pixel.V(500, 350))
 	imd.CircleArc(150, -math.Pi, 0, 30)
 ```
@@ -237,7 +237,7 @@ The second one exploits the fact, that `IMDraw` is an object. We can create one,
 ```go
 // initialization
 circle := imdraw.New(nil)
-circle.Color(colornames.Red)
+circle.Color = colornames.Red
 circle.Push(0)
 circle.Circle(64, 0)
 
@@ -278,22 +278,22 @@ func run() {
 
 	imd := imdraw.New(nil)
 
-	imd.Color(colornames.Blueviolet)
-	imd.EndShape(imdraw.RoundEndShape)
+	imd.Color = colornames.Blueviolet
+	imd.EndShape = imdraw.RoundEndShape
 	imd.Push(pixel.V(100, 100), pixel.V(700, 100))
-	imd.EndShape(imdraw.SharpEndShape)
+	imd.EndShape = imdraw.SharpEndShape
 	imd.Push(pixel.V(100, 500), pixel.V(700, 500))
 	imd.Line(30)
 
-	imd.Color(colornames.Limegreen)
+	imd.Color = colornames.Limegreen
 	imd.Push(pixel.V(500, 500))
 	imd.Circle(300, 50)
-	imd.Color(colornames.Navy)
+	imd.Color = colornames.Navy
 	imd.Push(pixel.V(200, 500), pixel.V(800, 500))
 	imd.Ellipse(pixel.V(120, 80), 0)
 
-	imd.Color(colornames.Red)
-	imd.EndShape(imdraw.RoundEndShape)
+	imd.Color = colornames.Red
+	imd.EndShape = imdraw.RoundEndShape
 	imd.Push(pixel.V(500, 350))
 	imd.CircleArc(150, -math.Pi, 0, 30)
 
