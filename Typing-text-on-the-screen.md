@@ -110,14 +110,14 @@ Now, how do we actually draw a text? For that we have the [Text](https://godoc.o
 
 ```go
 	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
-	basicTxt := text.New(pixel.V(100, 100), basicAtlas)
+	basicTxt := text.New(pixel.V(100, 500), basicAtlas)
 ```
 
-The `text.New` constructor takes two arguments: the `orig` position and an atlas. The atlas is obvious. What is the "orig" position? It's the position where we want to start drawing our text. We chose `pixel.V(100, 100)`, so the text will start at that position. So, let's write some text:
+The `text.New` constructor takes two arguments: the `orig` position and an atlas. The atlas is obvious. What is the "orig" position? It's the position where we want to start drawing our text. We chose `pixel.V(100, 500)`, so the text will start at that position. So, let's write some text:
 
 ```go
 	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
-	basicTxt := text.New(pixel.V(100, 100), basicAtlas)
+	basicTxt := text.New(pixel.V(100, 500), basicAtlas)
 
 	fmt.Fprintln(basicTxt, "Hello, text!")
 	fmt.Fprintln(basicTxt, "I support multiple lines!")
