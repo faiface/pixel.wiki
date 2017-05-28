@@ -55,13 +55,20 @@ Before we can draw any text, we need to create a font atlas. What is that? To ac
 An `Atlas` is created by the [text.NewAtlas](https://godoc.org/github.com/faiface/pixel/text#NewAtlas) constructor. The constructor takes a `font.Face`, that's obvious. Then is takes an arbitrary number of, so called "rune sets". A rune set is just a slice of runes. The `Atlas` will contain all of the runes provided in all of the sets. This might be a bit confusing, so let's see an example:
 
 ```go
-atlas := text.NewAtlas(basicfont.Face7x13, []rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'})
+atlas := text.NewAtlas(
+	basicfont.Face7x13,
+	[]rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'},
+)
 ```
 
 Here we create an `Atlas` from the [basicfont.Face7x13](https://godoc.org/golang.org/x/image/font/basicfont#pkg-variables) font face, which contains all digits. So, with this atlas, we're able to draw digits. Simple? Let's take a look at another example:
 
 ```go
-atlas := text.NewAtlas(basicfont.Face7x13, []rune{'a', 'b', 'c'}, []rune{'A', 'B', 'C'})
+atlas := text.NewAtlas(
+	basicfont.Face7x13,
+	[]rune{'a', 'b', 'c'},
+	[]rune{'A', 'B', 'C'},
+)
 ```
 
 Here we supply two rune sets instead of one. The atlas will contain both lower-case `a`, `b`, `c` letters, as well as upper-case ones. Here's another example:
