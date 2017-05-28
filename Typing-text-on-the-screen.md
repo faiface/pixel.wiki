@@ -133,3 +133,7 @@ And draw the result to the screen:
 		win.Update()
 	}
 ```
+
+And heya, here we go!
+
+[[07_typing_text_on_the_screen_first.png]]
