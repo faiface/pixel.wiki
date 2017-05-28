@@ -136,4 +136,4 @@ And draw the result to the screen:
 
 And heya, here we go!
 
-[[07_typing_text_on_the_screen_first.png]]
+[[images/07_typing_text_on_the_screen_first.png]]
