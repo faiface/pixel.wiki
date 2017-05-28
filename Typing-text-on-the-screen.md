@@ -137,3 +137,17 @@ And draw the result to the screen:
 And heya, here we go!
 
 [[images/07_typing_text_on_the_screen_first.png]]
+
+That text is a bit small, let's scale it up!
+
+```go
+	for !win.Closed() {
+		win.Clear(colornames.Black)
+		basicTxt.Draw(win, pixel.IM.Scaled(basicTxt.Orig, 4))
+		win.Update()
+	}
+```
+
+[[images/07_typing_text_on_the_screen_scaled.png]]
+
+Much better!
