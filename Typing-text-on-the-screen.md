@@ -84,3 +84,50 @@ atlas := text.NewAtlas(face, text.ASCII, text.RangeTable(unicode.Latin))
 ```
 
 This time, we don't use the `basicfont.Face7x13` face, instead we use a font contained in some `face` variable, which could be an arbitrary truetype font for example (we'll see how to load truetype fonts in a minute). Now, our atlas contains not only ASCII characters, but also all Latin characters. Function [text.RangeTable](https://godoc.org/github.com/faiface/pixel/text#RangeTable) converts an arbitrary [unicode.RangeTable](https://golang.org/pkg/unicode/#RangeTable) to a set of runes. The standard [unicode](https://golang.org/pkg/unicode/) package contains a large variety of useful Unicode range tables.
+
+Now that we understand all of this, let's go ahead and create an atlas!
+
+```go
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+	}
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
+```
+
+For now, we'll use the font defined in the [basicfont](https://godoc.org/golang.org/x/image/font/basicfont) package, because it's the most accessible one, as we can see.
+
+## Text
+
+Now, how do we actually draw a text? For that we have the [Text](https://godoc.org/github.com/faiface/pixel/text#Text) type. You can think of the `Text` type as a sprite containing text. Contrary to a sprite, we can dynamically write new text to a `Text` object as we'll see. So, without further ado, let's create a `Text object using the [text.New](https://godoc.org/github.com/faiface/pixel/text#New) constructor.
+
+```go
+	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
+	basicTxt := text.New(pixel.V(100, 100), basicAtlas)
+```
+
+The `text.New` constructor takes two arguments: the `orig` position and an atlas. The atlas is obvious. What is the "orig" position? It's the position where we want to start drawing our text. We chose `pixel.V(100, 100)`, so the text will start at that position. So, let's write some text:
+
+```go
+	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
+	basicTxt := text.New(pixel.V(100, 100), basicAtlas)
+
+	fmt.Fprintln(basicTxt, "Hello, text!")
+	fmt.Fprintln(basicTxt, "I support multiple lines!")
+	fmt.Fprintf(basicTxt, "And I'm an %s, yay!", "io.Writer")
+```
+
+And draw the result to the screen:
+
+```go
+	for !win.Closed() {
+		win.Clear(colornames.Black)
+		basicTxt.Draw(win, pixel.IM)
+		win.Update()
+	}
+```
