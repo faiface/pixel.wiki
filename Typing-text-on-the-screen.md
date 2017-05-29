@@ -419,3 +419,23 @@ and
 Now, let's run this!
 
 [[images/07_typing_text_on_the_screen_align_right.png]]
+
+Great! How about aligning to the center? Well, instead of moving the `Dot` back by the whole line width, we need to move it by the half of it instead.
+
+```go
+	for _, line := range lines {
+		txt.Dot.X -= txt.BoundsOf(line).W() / 2
+		fmt.Fprintln(txt, line)
+	}
+```
+
+And we need to move the `Orig` again.
+
+```go
+	atlas := text.NewAtlas(face, text.ASCII)
+	txt := text.New(pixel.V(500, 500), atlas)
+```
+
+Works great!
+
+[[images/07_typing_text_on_the_screen_align_center.png]]
