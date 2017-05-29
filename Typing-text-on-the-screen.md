@@ -166,7 +166,7 @@ Before we fully explain what this field does, we need to take a look at another 
 
 To understand `Dot` better, try writing small chunks of text to the `Text` object and print the value of `Dot` after each chunk.
 
-What happens when we write a new line? Easy, `Dot` moves one line down and aligns with `Orig`. This is the most important use of `Orig`. Notice, that only `Orig`'s X coordinate is used to align after newline. In fact, `Text` never really uses it's Y coordinate.
+What happens when we write a newline? Easy, `Dot` moves one line down and aligns with `Orig`. This is the most important use of `Orig`. Notice, that only `Orig`'s X coordinate is used to align after newline. In fact, `Text` never really uses it's Y coordinate.
 
 Try changing the value of `Orig` after each newline.
 
@@ -207,3 +207,19 @@ With this:
 And here we go!
 
 [[images/07_typing_text_on_the_screen_color.png]]
+
+Another property that we can set it `LineHeight`. This property is simply the number of pixels `Dot` travels downwards when it encounters a newline. We could set it to a fixed number of pixels, or we could set it to a multiple of the standard line height of the atlas, like this:
+
+```go
+	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
+	basicTxt := text.New(pixel.V(100, 500), basicAtlas)
+
+	basicTxt.LineHeight = basicAtlas.LineHeight() * 1.5
+
+	basicTxt.Color = colornames.Red
+	fmt.Fprintln(basicTxt, "Hello, text!")
+```
+
+And take a look, wider line spacing!
+
+[[images/07_typing_text_on_the_screen_line_height.png]]
