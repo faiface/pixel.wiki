@@ -370,7 +370,7 @@ Aligning to the right will not be as simple as writing newlines, we will need to
 	lines := []string{
 		"This is a very very very long line",
 		"Short line",
-		"--=!@#$%^&*()_+=--",
+		"--=!@#$^&*()_+=--",
 	}
 ```
 
@@ -380,7 +380,7 @@ Now, we'll range over this slice and write each line properly.
 	lines := []string{
 		"This is a very long line",
 		"Short line",
-		"!@#$%^&*()_+",
+		"!@#$^&*()_+",
 	}
 
 	txt.Color = colornames.Black
