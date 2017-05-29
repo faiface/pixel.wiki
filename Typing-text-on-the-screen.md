@@ -181,4 +181,29 @@ This is the reset. First, we remove all text written to `txt`, then we reset it'
 
 ## Properties
 
-Aside from `Orig` and `Dot`, there are several other things we can adjust when writing text.
+Aside from `Orig` and `Dot`, there are several other things we can adjust when writing text. Let's take a look at those!
+
+The first one is `Color`. It's a simple field, we can assign it and whatever we write after will have that color. Let's see! Replace this:
+
+```go
+	fmt.Fprintln(basicTxt, "Hello, text!")
+	fmt.Fprintln(basicTxt, "I support multiple lines!")
+	fmt.Fprintf(basicTxt, "And I'm an %s, yay!", "io.Writer")
+```
+
+With this:
+
+```go
+	basicTxt.Color = colornames.Red
+	fmt.Fprintln(basicTxt, "Hello, text!")
+
+	basicTxt.Color = colornames.Green
+	fmt.Fprintln(basicTxt, "I support multiple lines!")
+
+	basicTxt.Color = colornames.Blue
+	fmt.Fprintf(basicTxt, "And I'm an %s, yay!", "io.Writer")
+```
+
+And here we go!
+
+[[images/07_typing_text_on_the_screen_color.png]]
