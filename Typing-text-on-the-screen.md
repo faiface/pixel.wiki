@@ -439,3 +439,9 @@ And we need to move the `Orig` again.
 Works great!
 
 [[images/07_typing_text_on_the_screen_align_center.png]]
+
+## Typed
+
+Ok, now we know all about putting the text on the screen. But how about getting it from the user? Of course, we could go and check each possible key, using the `win.Pressed` or `win.JustPressed` methods. We'd also need to handle SHIFT, and all of the other keys and it'd still be wrong, because we wouldn't support localized keyboards. As you might have guessed, Pixel has a special solution for this problem.
+
+The solution is called [win.Typed](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.Typed) and it's a simple method which takes no arguments and returns a string. The returned string is what the user typed on the keyboard since the last call to `win.Update` (actually, what the user typed between the previous call to `win.Update` and the one before that, but simpler thinking doesn't hurt).
