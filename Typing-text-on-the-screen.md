@@ -313,3 +313,29 @@ with this:
 Just look at it! Isn't it beautiful?
 
 [[images/07_typing_text_on_the_screen_truetype.png]]
+
+We can do an even bigger font, just to fully admire it!
+
+```go
+	face, err := loadTTF("intuitive.ttf", 80)
+```
+
+And change the background color.
+
+```go
+		win.Clear(colornames.White)
+```
+
+In case you notice little artifacts on the letters, just set the smooth drawing.
+
+```go
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+	win.SetSmooth(true)
+```
+
+Now, this is it!
+
+[[images/07_typing_text_on_the_screen_big.png]]
