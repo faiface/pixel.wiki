@@ -151,3 +151,34 @@ That text is a bit small, let's scale it up!
 [[images/07_typing_text_on_the_screen_scaled.png]]
 
 Much better!
+
+## Orig and Dot
+
+We've got something running, we see text on the screen, but we don't fully understand how it works. In the constructor, we were setting a mysterious `orig` argument:
+
+```go
+	basicTxt := text.New(pixel.V(100, 500), basicAtlas)
+```
+
+If we a look at the documentation of the [Text](TODO) struct, we see that it actually has an `Orig` field. If we check the value of this field, we find that it's equal to the value we passed in the constructor.
+
+Before we fully explain what this field does, we need to take a look at another important field: `Dot`. `Dot` is simple: it's the position of the next character. When we write some string to the `Text` object, `Dot` will be automatically moved accordingly. Initially, `Dot` is set to the same value as `Orig`. As we write text, `Dot` moves. We can also adjust it manually, if we so desire.
+
+To understand `Dot` better, try writing small chunks of text to the `Text` object and print the value of `Dot` after each chunk.
+
+What happens when we write a new line? Easy, `Dot` moves one line down and aligns with `Orig`. This is the most important use of `Orig`. Notice, that only `Orig`'s X coordinate is used to align after newline. In fact, `Text` never really uses it's Y coordinate.
+
+Try changing the value of `Orig` after each newline.
+
+Another important use of `Orig` is this:
+
+```go
+txt.Clear()
+txt.Dot = txt.Orig
+```
+
+This is the reset. First, we remove all text written to `txt`, then we reset it's `Dot` to `Orig`. This is useful when we want to fully change the content of a `Text` object. Reseting the `Dot` is necessary (if wanted), `txt.Clear()` does not do it for us.
+
+## Properties
+
+Aside from `Orig` and `Dot`, there are several other things we can adjust when writing text.
