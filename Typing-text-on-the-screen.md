@@ -228,3 +228,6 @@ The last property is `TabWidth`, you can tell what it does. Experiment with it y
 
 ## Truetype
 
+Now that we know how `Text` works, we obviously need better fonts to get better results! I've got a beautiful font up in my sleeves that I downloaded from [fontlibrary.org](https://fontlibrary.org/), download it here:
+
+[Intuitive Truetype Font](intuitive.ttf)
