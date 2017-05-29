@@ -339,3 +339,83 @@ In case you notice little artifacts on the letters, just set the smooth drawing.
 Now, this is it!
 
 [[images/07_typing_text_on_the_screen_big.png]]
+
+## Aligning
+
+Writing newlines allows for easy alignment to the left. But how about other alignments? To the right? To the center? `Text` has no property for that, but we can use the ability to get the bounding rectangle of any string to implement arbitrary alignment. Let's take a look at that!
+
+First, let's get rid of all our previous text writing code.
+
+```go
+	// delete all of this
+
+	txt.LineHeight = atlas.LineHeight() * 1.5
+
+	txt.Color = colornames.Red
+	fmt.Fprintln(txt, "Hello, text!")
+
+	txt.Color = colornames.Green
+	fmt.Fprintln(txt, "I support multiple lines!")
+
+	txt.Color = colornames.Blue
+	fmt.Fprintf(txt, "And I'm an %s, yay!", "io.Writer")
+```
+
+Aligning to the right will not be as simple as writing newlines, we will need to write each line separately and take some extra steps. That's why we first create a slice of lines we will write.
+
+```go
+	atlas := text.NewAtlas(face, text.ASCII)
+	txt := text.New(pixel.V(100, 500), atlas)
+
+	lines := []string{
+		"This is a very very very long line",
+		"Short line",
+		"--=!@#$%^&*()_+=--",
+	}
+```
+
+Now, we'll range over this slice and write each line properly.
+
+```go
+	lines := []string{
+		"This is a very long line",
+		"Short line",
+		"!@#$%^&*()_+",
+	}
+
+	txt.Color = colornames.Black
+
+	for _, line := range lines {
+		txt.Dot.X -= txt.BoundsOf(line).W()
+		fmt.Fprintln(txt, line)
+	}
+```
+
+Now, let's study this closely. First, we set the text color. If forgot to do that, the text would be white and since the background is white too, we'd end up very confused. Then we range over the slice of lines. We `fmt.Fprintln` each line, but before that, we move the `Dot` to the left by the width of the line's bounding rectangle.
+
+To obtain this bounding rectangle, we used [txt.BoundsOf](https://godoc.org/github.com/faiface/pixel/text#Text.BoundsOf) method. The `txt.BoundsOf` method is easy, takes a string and returns the bounding rectangle of that string if it was to be written to the `txt` right now.
+
+Remember, `Text` aligns `Dot` to `Orig` after each newline. Thus, at the beginning of the `for` loop's body, `Dot` is aligned with `Orig`. When we move the `Dot` just the right distance to the left, the text we write after will end up just aligned to the `Orig` by it's right edge.
+
+Also, we need to move the `Orig` somewhere to the right, otherwise most of the text will end up outside the window.
+
+```go
+	atlas := text.NewAtlas(face, text.ASCII)
+	txt := text.New(pixel.V(900, 500), atlas)
+```
+
+Finally, let's change the text of the color and the background, it's getting old.
+
+```go
+	txt.Color = colornames.Lightgrey
+```
+
+and
+
+```go
+		win.Clear(colornames.Darkcyan)
+```
+
+Now, let's run this!
+
+[[images/07_typing_text_on_the_screen_align_right.png]]
