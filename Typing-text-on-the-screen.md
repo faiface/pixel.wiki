@@ -223,3 +223,8 @@ Another property that we can set it `LineHeight`. This property is simply the nu
 And take a look, wider line spacing!
 
 [[images/07_typing_text_on_the_screen_line_height.png]]
+
+The last property is `TabWidth`, you can tell what it does. Experiment with it yourself!
+
+## Truetype
+
