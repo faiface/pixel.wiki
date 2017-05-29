@@ -231,3 +231,40 @@ The last property is `TabWidth`, you can tell what it does. Experiment with it y
 Now that we know how `Text` works, we obviously need better fonts to get better results! I've got a beautiful font up in my sleeves that I downloaded from [fontlibrary.org](https://fontlibrary.org/), download it here:
 
 [Intuitive Truetype Font](intuitive.ttf)
+
+Now, the main question is, how do we load such a font? We know that the `text.NewAtlas` constructor wants `font.Face`, so we need to create one. If we take a look at the documentation of the [truetype](https://godoc.org/github.com/golang/freetype/truetype) package, we see this function:
+
+```go
+func NewFace(f *Font, opts *Options) font.Face
+```
+
+Good, that's were we get the `font.Face` from. But, this function wants a `truetype.Font`, how do we get that? The answer is the [truetype.Parse](https://godoc.org/github.com/golang/freetype/truetype#Parse), which just takes a slice of bytes (the file) and returns a `truetype.Font`. Great, with this knowledge, let's create ourselves a TTF font loading function:
+
+```go
+func loadTTF(path string, size float64) (font.Face, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+
+	bytes, err := ioutil.ReadAll(file)
+	if err != nil {
+		return nil, err
+	}
+
+	font, err := truetype.Parse(bytes)
+	if err != nil {
+		return nil, err
+	}
+
+	return truetype.NewFace(font, &truetype.Options{
+		Size:              size,
+		GlyphCacheEntries: 1,
+	}), nil
+}
+```
+
+Let's break it down! First, we simply open the TTF file. Next, we read all of the bytes from it to a single slice of bytes. Then, we use the `truetype.Parse` function to parse the byte slice and create a `truetype.Font` object. Finally, we convert this `truetype.Font` object to `font.Face` object, which is what we need.
+
+One thing, that deserves attention is the `truetype.Options` struct. Here we say the size of the font we want to use. The `GlyphCacheEntries` field says, how many characters (glyphs) should the `font.Face` object remember in it's cache to speed up the text drawing. Since we don't use the `font.Face` object directly when drawing text (we create an `Atlas` instead), we don't really need this cache. So, we just set it to 1. This avoids a lot of memory consumption. I advice you always set this value to 1 when dealing with Pixel.
