@@ -232,7 +232,7 @@ Now that we know how `Text` works, we obviously need better fonts to get better 
 
 [Intuitive Truetype Font](intuitive.ttf)
 
-Now, the main question is, how do we load such a font? We know that the `text.NewAtlas` constructor wants `font.Face`, so we need to create one. If we take a look at the documentation of the [truetype](https://godoc.org/github.com/golang/freetype/truetype) package, we see this function:
+Now, the main question is, how do we load such a font? We know that the `text.NewAtlas` constructor wants `font.Face`, so we need to create one. If we take a look at the documentation of the ["github.com/golang/freetype/truetype"](https://godoc.org/github.com/golang/freetype/truetype) package, we see this function:
 
 ```go
 func NewFace(f *Font, opts *Options) font.Face
