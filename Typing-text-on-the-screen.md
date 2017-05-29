@@ -268,3 +268,48 @@ func loadTTF(path string, size float64) (font.Face, error) {
 Let's break it down! First, we simply open the TTF file. Next, we read all of the bytes from it to a single slice of bytes. Then, we use the `truetype.Parse` function to parse the byte slice and create a `truetype.Font` object. Finally, we convert this `truetype.Font` object to `font.Face` object, which is what we need.
 
 One thing, that deserves attention is the `truetype.Options` struct. Here we say the size of the font we want to use. The `GlyphCacheEntries` field says, how many characters (glyphs) should the `font.Face` object remember in it's cache to speed up the text drawing. Since we don't use the `font.Face` object directly when drawing text (we create an `Atlas` instead), we don't really need this cache. So, we just set it to 1. This avoids a lot of memory consumption. I advice you always set this value to 1 when dealing with Pixel.
+
+So, let's replace our `basicfont.Face7x13` with the beautiful Truetype font! First, we need to load it.
+
+```go
+	win, err := pixelgl.NewWindow(cfg)
+	if err != nil {
+		panic(err)
+	}
+
+	face, err := loadTTF("intuitive.ttf", 52)
+	if err != nil {
+		panic(err)
+	}
+```
+
+Now, we rename `basicAtlas` and `basicTxt` to `atlas` and `txt`, since they're not basic anymore. Then, we pass the new font to the `atlas`.
+
+```go
+	atlas := text.NewAtlas(face, text.ASCII)
+	txt := text.New(pixel.V(100, 500), atlas)
+```
+
+Finally, we get rid of the scaling, this text needs to be crisp! Replace this:
+
+```go
+	for !win.Closed() {
+		win.Clear(colornames.Black)
+		txt.Draw(win, pixel.IM.Scaled(txt.Orig, 4))
+		win.Update()
+	}
+```
+
+with this:
+
+```go
+	for !win.Closed() {
+		win.Clear(colornames.Black)
+		txt.Draw(win, pixel.IM)
+		win.Update()
+	}
+```
+
+Just look at it! Isn't it beautiful?
+
+[[images/07_typing_text_on_the_screen_truetype.png]]
