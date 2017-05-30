@@ -501,7 +501,7 @@ Finally, let's put our text to the center of the screen. Note, that the text wil
 
 [[images/07_typing_text_on_the_screen_typed.png]]
 
-Works like charm! You might notice though, that the typing is a bit lagging. That's because of the VSync. VSync always makes input a little behind, that's the compromise you're making when using it. However, we don't like it here, so let's turn VSync on and manage the framerate at 120 FPS manually. This will allow for a very smooth typing experience.
+Works like charm! You might notice though, that the typing is a bit lagging. That's because of VSync. VSync always makes input a little behind, that's the compromise you're making when using it. However, we don't like it here, so let's turn VSync off and manage the framerate at 120 FPS manually. This will allow for a very smooth typing experience.
 
 ```go
 	cfg := pixelgl.WindowConfig{
