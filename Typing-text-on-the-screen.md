@@ -238,7 +238,7 @@ Now, the main question is, how do we load such a font? We know that the `text.Ne
 func NewFace(f *Font, opts *Options) font.Face
 ```
 
-Good, that's were we get the `font.Face` from. But, this function wants a `truetype.Font`, how do we get that? The answer is the [truetype.Parse](https://godoc.org/github.com/golang/freetype/truetype#Parse), which just takes a slice of bytes (the file) and returns a `truetype.Font`. Great, with this knowledge, let's create ourselves a TTF font loading function:
+Good, that's where we get the `font.Face` from. But, this function wants a `truetype.Font`, how do we get that? The answer is the [truetype.Parse](https://godoc.org/github.com/golang/freetype/truetype#Parse), which just takes a slice of bytes (the file) and returns a `truetype.Font`. Great, with this knowledge, let's create ourselves a TTF font loading function:
 
 ```go
 func loadTTF(path string, size float64) (font.Face, error) {
