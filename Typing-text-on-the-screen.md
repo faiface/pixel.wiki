@@ -445,3 +445,57 @@ Works great!
 Ok, now we know all about putting the text on the screen. But how about getting it from the user? Of course, we could go and check each possible key, using the `win.Pressed` or `win.JustPressed` methods. We'd also need to handle SHIFT, and all of the other keys and it'd still be wrong, because we wouldn't support localized keyboards. As you might have guessed, Pixel has a special solution for this problem.
 
 The solution is called [win.Typed](https://godoc.org/github.com/faiface/pixel/pixelgl#Window.Typed) and it's a simple method which takes no arguments and returns a string. The returned string is what the user typed on the keyboard since the last call to `win.Update` (actually, what the user typed between the previous call to `win.Update` and the one before that, but simpler thinking doesn't hurt).
+
+Because of the limitations of [GLFW](http://www.glfw.org/), which PixelGL uses, the returned string does not contain newlines or tabs. This limitation might get overcome someday in Pixel, but so far, we'll have to handle newlines and tabs manually, which is not too hard.
+
+So, let's type text on the screen! First, let's get rid of those centered lines.
+
+```go
+	// delete this
+	lines := []string{
+		"This is a very long line",
+		"Short line",
+		"!@#$^&*()_+",
+	}
+```
+
+```go
+	// and delete this
+	for _, line := range lines {
+		txt.Dot.X -= txt.BoundsOf(line).W() / 2
+		fmt.Fprintln(txt, line)
+	}
+```
+
+And now, let's just type into the `txt`!
+
+```go
+	for !win.Closed() {
+		txt.WriteString(win.Typed())
+
+		win.Clear(colornames.Darkcyan)
+		txt.Draw(win, pixel.IM)
+		win.Update()
+	}
+```
+
+This time, we use the [txt.WriteString](https://godoc.org/github.com/faiface/pixel/text#Text.WriteString) instead of the `"fmt"` package, but the `"fmt"` package would serve just as good (although `"fmt"` would be a little slower).
+
+As we've said, this does not support newlines, so let's add support for them.
+
+```go
+	for !win.Closed() {
+		txt.WriteString(win.Typed())
+		if win.JustPressed(pixelgl.KeyEnter) {
+			txt.WriteRune('\n')
+		}
+```
+
+Finally, let's put our text to the center of the screen. Note, that the text will still be left-aligned, but it's bounding box will be centered on the screen. To do that, we'll use the [txt.Bounds](https://godoc.org/github.com/faiface/pixel/text#Text.Bounds), which returns the bounding rectangle of the text that's already written to the `Text` object.
+
+```go
+		win.Clear(colornames.Darkcyan)
+		txt.Draw(win, pixel.IM.Moved(win.Bounds().Center().Sub(txt.Bounds().Center())))
+		win.Update()
+```
+
