@@ -162,7 +162,7 @@ We've got something running, we see text on the screen, but we don't fully under
 
 If we a look at the documentation of the [Text](TODO) struct, we see that it actually has an `Orig` field. If we check the value of this field, we find that it's equal to the value we passed in the constructor.
 
-Before we fully explain what this field does, we need to take a look at another important field: `Dot`. `Dot` is simple: it's the position of the next character. When we write some string to the `Text` object, `Dot` will be automatically moved accordingly. Initially, `Dot` is set to the same value as `Orig`. As we write text, `Dot` moves. We can also adjust it manually, if we so desire.
+Before we fully explain what this field does, we need to take a look at another important field: `Dot`. `Dot` is simple: it's the position of the next character. When we write some string to the `Text` object, `Dot` is be automatically moved accordingly. Initially, `Dot` is set to the same value as `Orig`. As we write text, `Dot` moves. We can also adjust it manually, if we so desire.
 
 To understand `Dot` better, try writing small chunks of text to the `Text` object and print the value of `Dot` after each chunk.
 
