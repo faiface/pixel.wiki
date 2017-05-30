@@ -530,6 +530,8 @@ To manually manage the FPS, we'll create a ticker using the standard `"time"` li
 	}
 ```
 
+Much smoother now!
+
 One more thing. When you hold down a regular key, such as an 'A', after a bit of time it starts repeating. However, this does not happen with the ENTER key. To fix it, we need to check whether the ENTER key got repeated, aside from being just pressed.
 
 ```go
