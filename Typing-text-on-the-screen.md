@@ -265,7 +265,7 @@ func loadTTF(path string, size float64) (font.Face, error) {
 }
 ```
 
-Let's break it down! First, we simply open the TTF file. Next, we read all of the bytes from it to a single slice of bytes. Then, we use the `truetype.Parse` function to parse the byte slice and create a `truetype.Font` object. Finally, we convert this `truetype.Font` object to `font.Face` object, which is what we need.
+Let's break it down! First, we simply open the TTF file. Next, we read all of the bytes from it to a single slice of bytes. Then, we use the `truetype.Parse` function to parse the byte slice and create a `truetype.Font` object. Finally, we convert this `truetype.Font` object to a `font.Face` object, which is what we need.
 
 One thing, that deserves attention is the `truetype.Options` struct. Here we say the size of the font we want to use. The `GlyphCacheEntries` field says, how many characters (glyphs) should the `font.Face` object remember in it's cache to speed up the text drawing. Since we don't use the `font.Face` object directly when drawing text (we create an `Atlas` instead), we don't really need this cache. So, we just set it to 1. This avoids a lot of memory consumption. I advice you always set this value to 1 when dealing with Pixel.
 
