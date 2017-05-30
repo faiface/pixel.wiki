@@ -113,7 +113,7 @@ Now, how do we actually draw a text? For that we have the [Text](https://godoc.o
 	basicTxt := text.New(pixel.V(100, 500), basicAtlas)
 ```
 
-The `text.New` constructor takes two arguments: the `orig` position and an atlas. The atlas is obvious. What is the "orig" position? It's the position where we want to start drawing our text. We chose `pixel.V(100, 500)`, so the text will start at that position. So, let's write some text:
+The `text.New` constructor takes two arguments: the `orig` position and an atlas. The atlas is obvious. What is the "orig" position? It's the position where we want to start drawing our text. We chose `pixel.V(100, 500)`, so the text will start at that position. Let's write some text:
 
 ```go
 	basicAtlas := text.NewAtlas(basicfont.Face7x13, text.ASCII)
