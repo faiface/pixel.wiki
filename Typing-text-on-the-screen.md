@@ -517,12 +517,15 @@ To manually manage the FPS, we'll create a ticker using the standard `"time"` li
 	fps := time.Tick(time.Second / 120)
 
 	for !win.Closed() {
-```
+		txt.WriteString(win.Typed())
+		if win.JustPressed(pixelgl.KeyEnter) {
+			txt.WriteRune('\n')
+		}
 
-```go
 		win.Clear(colornames.Darkcyan)
 		txt.Draw(win, pixel.IM.Moved(win.Bounds().Center().Sub(txt.Bounds().Center())))
 		win.Update()
 
 		<-fps
+	}
 ```
