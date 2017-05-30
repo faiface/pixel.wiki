@@ -53,7 +53,7 @@ import (
 
 Before we can draw any text, we need to create a font atlas. What is that? To achieve the maximum performance, it's best to pre-draw the characters we want to use to an off-screen picture and then draw the characters straight from that picture. Drawing directly from the `font.Face` object would be too slow. This is exactly what [Atlas](https://godoc.org/github.com/faiface/pixel/text#Atlas) is. It's a collection of pre-drawn characters, ready to use for drawing.
 
-An `Atlas` is created by the [text.NewAtlas](https://godoc.org/github.com/faiface/pixel/text#NewAtlas) constructor. The constructor takes a `font.Face`, that's obvious. Then is takes an arbitrary number of, so called "rune sets". A rune set is just a slice of runes. The `Atlas` will contain all of the runes provided in all of the sets. This might be a bit confusing, so let's see an example:
+An `Atlas` is created by the [text.NewAtlas](https://godoc.org/github.com/faiface/pixel/text#NewAtlas) constructor. The constructor takes a `font.Face`, that's obvious. Then is takes an arbitrary number of, so called, "rune sets". A rune set is just a slice of runes. The `Atlas` will contain all of the runes provided in all of the sets. This might be a bit confusing, so let's see an example:
 
 ```go
 atlas := text.NewAtlas(
