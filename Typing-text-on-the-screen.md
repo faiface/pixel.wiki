@@ -10,7 +10,7 @@ As you can see, Go community has already done a great deal of work regarding fon
 
 ## Atlas
 
-Pixel has a [text](https://godoc.org/github.com/faiface/pixel/text), which we can use to draw text to any [Target](https://godoc.org/github.com/faiface/pixel#Target). Let's take a look and use it! As usual, we'll start off with the basic Pixel boilerplate:
+Pixel has a [text](https://godoc.org/github.com/faiface/pixel/text) package, which we can use to draw text to any [Target](https://godoc.org/github.com/faiface/pixel#Target). Let's take a look and use it! As usual, we'll start off with the basic Pixel boilerplate:
 
 ```go
 package main
