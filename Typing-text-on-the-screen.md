@@ -499,3 +499,30 @@ Finally, let's put our text to the center of the screen. Note, that the text wil
 		win.Update()
 ```
 
+[[images/07_typing_text_on_the_screen_typed.png]]
+
+Works like charm! You might notice though, that the typing is a bit lagging. That's because of the VSync. VSync always makes input a little behind, that's the compromise you're making when using it. However, we don't like it here, so let's turn VSync on and manage the framerate at 120 FPS manually. This will allow for a very smooth typing experience.
+
+```go
+	cfg := pixelgl.WindowConfig{
+		Title:  "Pixel Rocks!",
+		Bounds: pixel.R(0, 0, 1024, 768),
+		VSync:  true, // delete
+	}
+```
+
+To manually manage the FPS, we'll create a ticker using the standard `"time"` library and simply synchronize with it's ticking.
+
+```go
+	fps := time.Tick(time.Second / 120)
+
+	for !win.Closed() {
+```
+
+```go
+		win.Clear(colornames.Darkcyan)
+		txt.Draw(win, pixel.IM.Moved(win.Bounds().Center().Sub(txt.Bounds().Center())))
+		win.Update()
+
+		<-fps
+```
