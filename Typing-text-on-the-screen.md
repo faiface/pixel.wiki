@@ -479,7 +479,7 @@ And now, let's just type into the `txt`!
 	}
 ```
 
-This time, we use the [txt.WriteString](https://godoc.org/github.com/faiface/pixel/text#Text.WriteString) instead of the `"fmt"` package, but the `"fmt"` package would serve just as good (although `"fmt"` would be a little slower).
+This time, we use the [txt.WriteString](https://godoc.org/github.com/faiface/pixel/text#Text.WriteString) method instead of the `"fmt"` package, but the `"fmt"` package would serve just as good (although `"fmt"` would be a little slower).
 
 As we've said, this does not support newlines, so let's add support for them.
 
