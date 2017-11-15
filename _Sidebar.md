@@ -1,4 +1,5 @@
 ### [Home](https://github.com/faiface/pixel/wiki)
+### [Building Pixel on Windows](https://github.com/faiface/pixel/wiki/Building-Pixel-on-Windows)
 
 ## The Basics
 
