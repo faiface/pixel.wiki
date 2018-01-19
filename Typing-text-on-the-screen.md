@@ -174,10 +174,15 @@ Another important use of `Orig` is this:
 
 ```go
 txt.Clear()
-txt.Dot = txt.Orig
 ```
 
-This is the reset. First, we remove all text written to `txt`, then we reset it's `Dot` to `Orig`. This is useful when we want to fully change the content of a `Text` object. Reseting the `Dot` is necessary (if wanted), `txt.Clear()` does not do it for us.
+Aside from erasing the content of the Text object, `Clear` resets the `Dot` to `Orig` (you start writing from the beginning). In case you don't want to reset the `Dot`, but still want to erase the Text, here's how you do it:
+
+```go
+dot := txt.Dot
+txt.Clear()
+txt.Dot = dot
+```
 
 ## Properties
 
