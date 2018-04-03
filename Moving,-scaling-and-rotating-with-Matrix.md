@@ -96,10 +96,10 @@ Rectangles also support resizing (implemented kinda cool) and a few other method
 Probably the most interesting out of all of the geometry primitives is the matrix. The [pixel.Matrix](https://godoc.org/github.com/faiface/pixel#Matrix) type is defined like this.
 
 ```go
-type Matrix [9]float64
+type Matrix [6]float64
 ```
 
-That definition hints the truth, it really is a 3x3 algebraic matrix. But don't worry, no algebra here. Working with matrices is very easy and convenient in Pixel. But, why learn it all by listing a bunch of methods and describing them? Let's code and see for ourselves!
+That definition hints the truth, it really is a 3x3 affine algebraic matrix. But don't worry, no algebra here. Working with matrices is very easy and convenient in Pixel. But, why learn it all by listing a bunch of methods and describing them? Let's code and see for ourselves!
 
 ## Back to the code
 
