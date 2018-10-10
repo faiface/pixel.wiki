@@ -1,6 +1,6 @@
 In this tutorial, we'll learn how to use our own OpenGL fragment shaders in Pixel. It enables us to add incredible graphics effects with the help of GPU.
 
-## Quick Introduction
+## Quick introduction
 
 If you are unfamiliar with the concept of a shader program you can think of it as a code that your GPU runs to process the varying stages of rendering.
 
