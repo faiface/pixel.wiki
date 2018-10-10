@@ -8,7 +8,7 @@ In Pixel, we are only concerned with the fragment shader. Fragments can be thoug
 
 There are several fantastic resources out there to learn more about shaders [learnopengl.com shaders](https://learnopengl.com/Getting-started/Shaders).
 
-## Basic Usage
+## Basic usage
 
 To demonstrate Pixel's shader API and to some extent what a fragment shader does, we're going to start with a minimal boilerplate Pixel game. This game will load an image from the `"../assets"` directory and draw it to the window. The `gameloop` function was added for clarity.
 
