@@ -110,7 +110,7 @@ func gameloop(win *pixelgl.Window) {
 
 The result? Well, it's the same as before because we programmed our fragment shader to simply pass the color straight through.
 
-## Simple Grayscale
+## Simple grayscale
 
 Let's actually change the image this time. How about we turn the image into grayscale by simply calculating the average of the red, green, and blue color components?
 
