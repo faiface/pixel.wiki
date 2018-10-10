@@ -227,4 +227,4 @@ func gameloop(win *pixelgl.Window) {
 
 ![](images/shadertutorialwavy.gif)
 
-And that's it for now! To grab the full source to each of these examples, check out the [examples repository](github.com/faiface/pixel-examples).
+And that's it for now! To grab the full source to each of these examples, check out the [examples repository](https://github.com/faiface/pixel-examples).
