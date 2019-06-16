@@ -33,6 +33,10 @@ installed with just one command:
 
     pacman -S --needed base-devel mingw-w64-i686-toolchain mingw-w64-x86_64-toolchain
 
+Then add it to `$PATH`:
+
+    echo 'export PATH=/mingw64/bin:$PATH' >> ~/.bashrc
+
 # Git
 There are two options available for Git installation: either from the
 [website](https://git-scm.com) or via _pacman_. If you have Git already
@@ -73,7 +77,7 @@ This variable specifies the root for Go package sources and binaries. Since Go
 need it to point to a different location, append the override command to
 `.bashrc`, for example:
 
-    echo 'export GOPATH=$USERPROFILE/Projects/go' >> ~/.bashrc
+     echo 'export GOPATH=$USERPROFILE/go' >> ~/.bashrc
 
 # Building Go packages
 From now on, all development will be done in the just configured MinGW shell.
