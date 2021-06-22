@@ -104,6 +104,8 @@ func gameloop(win *pixelgl.Window) {
 	win.Canvas().SetFragmentShader(fragmentShader)
 
 	for !win.Closed() {
+                win.Clear(pixel.RGB(0, 0, 0))
+                gopherimg.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 		win.Update()
 	}
 }
