@@ -27,6 +27,8 @@ var gopherimg *pixel.Sprite
 
 func gameloop(win *pixelgl.Window) {
 	for !win.Closed() {
+                win.Clear(pixel.RGB(0, 0, 0))
+        	gopherimg.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 		win.Update()
 	}
 }
@@ -51,7 +53,6 @@ func run() {
 	}
 	pd := pixel.PictureDataFromImage(img)
 	gopherimg = pixel.NewSprite(pd, pd.Bounds())
-	gopherimg.Draw(win, pixel.IM.Moved(win.Bounds().Center()))
 	gameloop(win)
 }
 
