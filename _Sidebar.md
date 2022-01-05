@@ -1,4 +1,7 @@
 ### [Home](https://github.com/faiface/pixel/wiki)
+
+## Compilation
+### [Cross-Compiling](https://github.com/faiface/pixel/wiki/%5BWIP%5D-Cross-Compiling)
 ### [Building Pixel on Windows](https://github.com/faiface/pixel/wiki/Building-Pixel-on-Windows)
 
 ## The Basics
